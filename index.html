@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="列控出勤表">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>列控出勤表 · 13车跑图演练</title>
+<style>
+:root{
+  --ink:#0f172a; --muted:#7b8aa0; --line:#e9eff7;
+  --bg:#eef2f8; --card:#fff;
+  --day:#f59e0b; --day-ink:#b45309; --day-bg:#fffaf1;
+  --night:#6366f1; --night-ink:#4338ca; --night-bg:#f6f6ff;
+  --rest:#cbd5e1; --rest-ink:#93a1b5; --rest-bg:#f8fafc;
+  --brand:#1d4ed8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+body.lock{overflow:hidden}
+button{font-family:inherit; cursor:pointer}
+.app{max-width:540px;margin:0 auto;min-height:100vh;padding-bottom:26px}
+
+/* ---------- hero ---------- */
+.hero{
+  background:radial-gradient(130% 120% at 0% 0%,#3b82f6 0%,#1d4ed8 46%,#1e3a8a 100%);
+  color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 46px;
+  border-radius:0 0 26px 26px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{
+  width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;letter-spacing:.02em;flex:0 0 auto;
+}
+.b1{font-size:17px;font-weight:650;letter-spacing:.01em}
+.b2{font-size:11.5px;opacity:.72;margin-top:3px;letter-spacing:.04em}
+.monthbar{display:flex;align-items:center;gap:8px;margin-top:20px}
+.mlabel{flex:1;font-size:24px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.mb{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);color:#fff;
+  height:34px;min-width:34px;padding:0 9px;border-radius:11px;font-size:18px;
+  display:flex;align-items:center;justify-content:center;transition:background .15s;
+}
+.mb:active{background:rgba(255,255,255,.3)}
+.mb.today{font-size:12.5px;font-weight:600;padding:0 12px;letter-spacing:.04em}
+
+/* ---------- calendar ---------- */
+.cal{
+  margin:-30px 12px 0;background:var(--card);border-radius:20px;padding:12px 10px 10px;
+  box-shadow:0 16px 36px -16px rgba(15,23,42,.38),0 2px 8px rgba(15,23,42,.05);
+  position:relative;z-index:2;
+}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);padding:2px 0 8px}
+.wk span{text-align:center;font-size:11px;font-weight:600;color:#9aa8ba}
+.wk span:last-child{color:#f87171}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cell{
+  position:relative;border:1px solid transparent;background:var(--rest-bg);border-radius:12px;
+  min-height:58px;padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:inherit;transition:transform .12s ease,background .15s;-webkit-tap-highlight-color:transparent;
+}
+.cell:active{transform:scale(.95)}
+.cell.out{background:transparent;border-color:transparent;pointer-events:none}
+.cell .d{font-size:14px;font-weight:600;line-height:1;color:#334155;font-variant-numeric:tabular-nums}
+.cell.sat .d{color:#2563eb}
+.cell.sun .d{color:#ef4444}
+.cell .badge{font-size:10px;font-weight:700;line-height:1;padding:3px 6px;border-radius:6px;letter-spacing:.02em}
+.cell.sh-day{background:var(--day-bg)}
+.cell.sh-day .badge{background:#fde9c5;color:var(--day-ink)}
+.cell.sh-night{background:var(--night-bg)}
+.cell.sh-night .badge{background:#e2e2fd;color:var(--night-ink)}
+.cell.sh-rest{background:var(--rest-bg)}
+.cell.sh-rest .badge{background:#edf1f7;color:#9aa8ba;font-weight:600}
+.cell.sel{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.14)}
+.cell.today .d{background:#2563eb;color:#fff;border-radius:7px;padding:2px 5px;margin:-2px -1px}
+.cell.ov::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:#2563eb;opacity:.45}
+.legend{display:flex;gap:14px;justify-content:center;align-items:center;padding-top:11px;margin-top:9px;border-top:1px dashed #eef2f7}
+.lg{display:flex;align-items:center;gap:5px;font-size:11px;color:#8a98ab}
+.dot{width:8px;height:8px;border-radius:3px}
+.dot.day{background:var(--day)}.dot.night{background:var(--night)}.dot.rest{background:#dfe6ef}
+
+/* ---------- upcoming ---------- */
+.up{margin:12px 14px 0;background:#fff;border:1px solid #e8eef7;border-radius:16px;padding:12px 14px 6px}
+.up-h{font-size:12px;font-weight:700;color:#8494a9;letter-spacing:.06em;margin-bottom:6px}
+.up-row{display:flex;align-items:center;gap:9px;width:100%;background:none;border:none;padding:9px 2px;
+  border-top:1px solid #f2f6fb;text-align:left;color:inherit}
+.up-row:first-of-type{border-top:none}
+.up-d{font-size:14px;font-weight:650;color:#1b2a3f;font-variant-numeric:tabular-nums;min-width:62px}
+.up-w{font-size:11.5px;color:#93a1b5;min-width:30px}
+.up-t{font-size:11px;color:#9aa8ba;margin-left:auto}
+.up-a{color:#c3ccd9;font-size:15px}
+.up .chip{font-size:11px;padding:3px 8px}
+
+/* ---------- rules ---------- */
+.tips{margin:12px 14px 0}
+details{background:#fff;border:1px solid #e8eef7;border-radius:14px;padding:12px 14px}
+summary{font-size:13px;font-weight:600;color:#475569;cursor:pointer;list-style:none;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";margin-left:auto;color:#a7b3c4;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+.rules{margin:10px 0 0;padding:0 0 0 16px;font-size:12.5px;line-height:1.75;color:#64748b}
+.rules li{margin:2px 0}
+.rules b{color:#3b4b62;font-weight:650}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(9,16,30,0);pointer-events:none;transition:background .24s}
+.sheet.on{background:rgba(9,16,30,.46);pointer-events:auto}
+.panel{
+  width:100%;max-width:540px;height:92%;max-height:92vh;background:#fff;border-radius:22px 22px 0 0;
+  transform:translateY(101%);transition:transform .3s cubic-bezier(.22,.78,.26,1);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.sheet.on .panel{transform:translateY(0)}
+.ph{padding:8px 14px 10px;border-bottom:1px solid #eef2f7;flex:0 0 auto}
+.grab{width:40px;height:4px;border-radius:99px;background:#e2e9f2;margin:0 auto 9px}
+.dhead{display:flex;align-items:center;gap:4px}
+.dtitle{flex:1;text-align:center;min-width:0}
+.ddate{font-size:17px;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums}
+.ddate small{font-size:12px;font-weight:600;color:#93a1b5;margin-left:5px}
+.dsub{font-size:11.5px;color:#93a1b5;margin-top:3px}
+.nav,.x{width:34px;height:34px;border-radius:11px;border:none;background:#f3f6fb;color:#54657e;
+  font-size:17px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.nav:active,.x:active{background:#e8eef7}
+.x{border-radius:50%;font-size:13px;color:#7b8aa0}
+.dchips{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:9px}
+.chip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:8px;background:#f1f5f9;color:#5a6b83;letter-spacing:.02em}
+.chip.day{background:#fdf0d8;color:#b45309}
+.chip.night{background:#e9e8fd;color:#4338ca}
+.chip.rest{background:#eef2f7;color:#7b8aa0}
+.toggle{font-size:11px;color:#2563eb;background:none;border:none;padding:4px 2px;border-bottom:1px dashed rgba(37,99,235,.4);line-height:1.2}
+.tabs{display:flex;gap:6px;padding:9px 12px;background:#fff;border-bottom:1px solid #f1f5f9;flex:0 0 auto}
+.tab{flex:1;padding:8px 0;border-radius:10px;border:none;background:#f4f7fc;color:#64748b;font-size:13px;font-weight:650;transition:background .15s,color .15s}
+.tab.on{background:var(--brand);color:#fff}
+.pb{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:12px 12px calc(20px + env(safe-area-inset-bottom));background:#f7f9fc}
+.sum{font-size:11.5px;color:#93a1b5;padding:0 3px 9px;display:flex;gap:8px;align-items:center}
+.sum b{color:#5a6b83;font-weight:650}
+
+/* station card */
+.stcard{background:#fff;border:1px solid #e9eff7;border-radius:14px;padding:11px 12px 7px;margin-bottom:10px;
+  box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.stcard-h{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.stname{font-size:15px;font-weight:700;color:#0f172a}
+.stmeta{font-size:11px;color:#9aa8ba}
+.prow{display:flex;gap:10px;padding:7px 0;border-top:1px dashed #f0f4f9}
+.stcard-h + .prow{border-top:none}
+.seq{flex:0 0 auto;min-width:22px;height:22px;padding:0 6px;border-radius:7px;background:#eef3fa;color:#4b5f7a;
+  font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.seq.mid{background:#f6f8fb;color:#8b98ab;font-weight:600}
+.pbody{flex:1;min-width:0}
+.pname{font-size:15px;font-weight:650;color:#101b2d;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.3}
+.pname .tag{font-size:10.5px;font-weight:600;color:#5a6b83;background:#f3f6fa;padding:2px 6px;border-radius:5px}
+.pname.empty{color:#b6c1d0;font-weight:600}
+.ptime{font-size:12px;color:#67788f;margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.45}
+.ptime b{color:#0f172a;font-weight:650}
+.ptime i{font-style:normal;color:#ccd5e1;margin:0 3px}
+.pplace{font-size:11.5px;color:#93a1b5;margin-top:1px}
+
+/* rest */
+.restcard{background:#fff;border:1px solid #e9eff7;border-radius:16px;padding:30px 20px;text-align:center}
+.restcard .ico{width:52px;height:52px;border-radius:50%;background:#eef3fa;color:#7b8aa0;
+  display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:22px}
+.restcard h3{margin:13px 0 5px;font-size:18px;font-weight:700;color:#0f172a}
+.restcard p{margin:0;font-size:12.5px;line-height:1.75;color:#8494a9}
+.nbtn{margin-top:16px;display:inline-flex;align-items:center;gap:6px;background:#eef3fa;color:#2563eb;border:none;
+  padding:9px 16px;border-radius:11px;font-size:13px;font-weight:650}
+
+/* yard */
+.ych{font-size:12px;font-weight:700;color:#64748b;margin:8px 3px 8px;letter-spacing:.02em}
+.ych:first-child{margin-top:2px}
+.yrow{background:#fff;border:1px solid #e9eff7;border-radius:12px;padding:10px 11px;margin-bottom:8px;display:flex;gap:11px}
+.ytr{font-size:14px;font-weight:800;color:#1d4ed8;min-width:46px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.ymain{flex:1;min-width:0}
+.y1{font-size:13px;font-weight:600;color:#243449;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.yh{font-size:10.5px;font-weight:600;color:#7c8aa0;background:#f3f6fa;padding:1px 6px;border-radius:5px}
+.y2{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:11.5px;color:#5f7089;
+  margin-top:4px;font-variant-numeric:tabular-nums}
+.y2 i{font-style:normal;color:#a3b0c2;margin-right:4px}
+.y2 span{white-space:nowrap}
+.y3{font-size:11.5px;color:#93a1b5;margin-top:4px;white-space:pre-line;line-height:1.5}
+.yrow.note{background:#fbfcfe;border-style:dashed;color:#8494a9;font-size:12px;padding:9px 11px;display:block}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="brand">
+      <div class="mark">13车</div>
+      <div>
+        <div class="b1">列控出勤表</div>
+        <div class="b2">13车跑图演练 · 大四班轮转</div>
+      </div>
+    </div>
+    <div class="monthbar">
+      <button class="mb" id="prevMonth" aria-label="上个月">‹</button>
+      <div class="mlabel" id="monthLabel">—</div>
+      <button class="mb" id="nextMonth" aria-label="下个月">›</button>
+      <button class="mb today" id="todayBtn">今天</button>
+    </div>
+  </header>
+
+  <main class="cal" id="cal">
+    <div class="wk"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span class="lg"><i class="dot day"></i>白班</span>
+      <span class="lg"><i class="dot night"></i>夜班</span>
+      <span class="lg"><i class="dot rest"></i>休息</span>
+    </div>
+  </main>
+
+  <section class="up">
+    <div class="up-h">接下来</div>
+    <div id="upcoming"></div>
+  </section>
+
+  <section class="tips">
+    <details>
+      <summary>排班规则与说明</summary>
+      <ul class="rules">
+        <li><b>大四班 4 天一轮</b>：第 1 天白班 → 第 2 天夜班 → 第 3、4 天休息，循环往复。</li>
+        <li><b>起算点</b>：以 12 月 1 日为第 1 轮第 1 天（白班），每 4 天进入下一轮。</li>
+        <li><b>每轮顺延一位</b>：同一车站 2–3 人，本轮排 1 号，下一轮排 2 号，依此类推绕回。</li>
+        <li><b>同轮白夜同序</b>：同一轮里白班表与夜班表的姓名排序一致。</li>
+        <li><b>两套时刻</b>：周一至周五用「工作日」表，周六、周日用「双休日」表。</li>
+        <li><b>法定节假日 / 调休</b>：在当天详情里点「改为…表」即可单独指定，设置保存在本机。</li>
+        <li>数据取自 12月1-2日、12月5-6日两份出勤表；早中班人员原表未列，故显示为「早中班」。</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+(function(){
+  var DATA = {"tables":{"wd_day":{"title":"日班及早班列控出勤表（13车跑图演练工作日）","rows":[{"st":"金吉路","ban":"大四班","seq":1,"t":"07:45","w":"站台监护","p":"","pt":"08:00","tr":"","rot":true},{"st":"金吉路","ban":"大四班","seq":2,"t":"07:15","w":"驾驶","p":"金吉路站上行","pt":"07:25","tr":"22005","rot":true},{"st":"金吉路","ban":"大四班","seq":3,"t":"08:00","w":"驾驶","p":"金吉路站上行","pt":"08:21","tr":"22012","rot":true},{"st":"金吉路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:49","tr":"","rot":false},{"st":"申江路","ban":"大四班","seq":1,"t":"07:30","w":"驾驶","p":"申江路站下行","pt":"07:50","tr":"22006","rot":true},{"st":"申江路","ban":"大四班","seq":2,"t":"07:30","w":"站台监护","p":"","pt":"07:50","tr":"","rot":true},{"st":"申江路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:16","tr":"","rot":false},{"st":"高宝路","ban":"大四班","seq":1,"t":"07:15","w":"驾驶","p":"高宝路站上行","pt":"07:45","tr":"22007","rot":true},{"st":"高宝路","ban":"大四班","seq":2,"t":"07:15","w":"站台监护","p":"","pt":"07:45","tr":"","rot":true},{"st":"高宝路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:15","tr":"","rot":false},{"st":"凌空北路","ban":"大四班","seq":1,"t":"07:30","w":"回库","p":"凌空北路站下行","pt":"08:04","tr":"22001","rot":true},{"st":"凌空北路","ban":"大四班","seq":2,"t":"07:15","w":"驾驶","p":"凌空北路站上行","pt":"07:31","tr":"22003","rot":true},{"st":"凌空北路","ban":"大四班","seq":3,"t":"08:00","w":"驾驶","p":"凌空北路站下行","pt":"08:25","tr":"22003","rot":true},{"st":"凌空北路","ban":"早中班","seq":"早班","t":"05:54","w":"站台监护","p":"","pt":"05:54","tr":"","rot":false},{"st":"长兴岛","ban":"大四班","seq":1,"t":"07:30","w":"驾驶","p":"长兴岛站上行","pt":"07:53","tr":"22002","rot":true},{"st":"长兴岛","ban":"大四班","seq":2,"t":"07:30","w":"站台监护","p":"下行","pt":"07:53","tr":"","rot":true},{"st":"长兴岛","ban":"大四班","seq":3,"t":"07:30","w":"站台监护","p":"上行","pt":"07:53","tr":"","rot":true},{"st":"长兴岛","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"下行","pt":"06:21","tr":"","rot":false},{"st":"陈家镇","ban":"大四班","seq":1,"t":"07:15","w":"驾驶","p":"陈家镇站下行","pt":"07:40","tr":"22008","rot":true},{"st":"陈家镇","ban":"大四班","seq":2,"t":"07:15","w":"站台监护","p":"下行","pt":"07:40","tr":"","rot":true},{"st":"陈家镇","ban":"大四班","seq":3,"t":"07:15","w":"站台监护","p":"上行","pt":"07:40","tr":"","rot":true},{"st":"陈家镇","ban":"早中班","seq":"早班","t":"05:59","w":"站台监护","p":"下行","pt":"05:59","tr":"","rot":false},{"st":"东滩","ban":"大四班","seq":1,"t":"07:30","w":"驾驶","p":"东滩站下行","pt":"07:56","tr":"22013","rot":true},{"st":"东滩","ban":"大四班","seq":2,"t":"07:30","w":"站台监护","p":"","pt":"07:56","tr":"","rot":true},{"st":"东滩","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:24","tr":"","rot":false},{"st":"裕安路","ban":"大四班","seq":1,"t":"07:15","w":"驾驶","p":"裕安站下行","pt":"07:24","tr":"22011","rot":true},{"st":"裕安路","ban":"大四班","seq":2,"t":"08:00","w":"驾驶","p":"裕安站下行","pt":"08:27","tr":"22009","rot":true},{"st":"裕安路","ban":"大四班","seq":3,"t":"07:45","w":"站台监护","p":"","pt":"08:00","tr":"","rot":true},{"st":"裕安路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:55","tr":"","rot":false}]},"wd_night":{"title":"夜班及中班列控出勤表（13车跑图演练工作日）","rows":[{"st":"金吉路","ban":"大四班","seq":1,"t":"16:30","w":"驾驶","p":"金吉路站上行","pt":"16:57","tr":"22012","rot":true},{"st":"金吉路","ban":"大四班","seq":2,"t":"17:00","w":"驾驶","p":"金吉路站上行","pt":"17:26","tr":"22005","rot":true},{"st":"金吉路","ban":"大四班","seq":3,"t":"16:30","w":"站台监护","p":"","pt":"16:57","tr":"","rot":true},{"st":"金吉路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:00","tr":"","rot":false},{"st":"申江路","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"申江路站下行","pt":"16:34","tr":"22006","rot":true},{"st":"申江路","ban":"大四班","seq":2,"t":"16:15","w":"站台监护","p":"","pt":"16:34","tr":"","rot":true},{"st":"申江路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:49","tr":"","rot":false},{"st":"高宝路","ban":"大四班","seq":1,"t":"17:15","w":"驾驶","p":"高宝路站下行","pt":"17:35","tr":"22007","rot":true},{"st":"高宝路","ban":"大四班","seq":2,"t":"17:15","w":"站台监护","p":"","pt":"17:35","tr":"","rot":true},{"st":"高宝路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:27","tr":"","rot":false},{"st":"凌空北路","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"金吉路站上行","pt":"17:03","tr":"22014","rot":true},{"st":"凌空北路","ban":"大四班","seq":2,"t":"16:45","w":"驾驶","p":"凌空北路站下行","pt":"17:08","tr":"22003","rot":true},{"st":"凌空北路","ban":"大四班","seq":3,"t":"16:45","w":"站台监护","p":"","pt":"17:08","tr":"","rot":true},{"st":"凌空北路","ban":"早中班","seq":"中班","t":"13:52","w":"站台监护","p":"","pt":"13:52","tr":"","rot":false},{"st":"长兴岛","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"长兴岛站上行","pt":"16:32","tr":"22002","rot":true},{"st":"长兴岛","ban":"大四班","seq":2,"t":"16:15","w":"站台监护","p":"下行","pt":"16:32","tr":"","rot":true},{"st":"长兴岛","ban":"大四班","seq":3,"t":"16:15","w":"站台监护","p":"上行","pt":"16:32","tr":"","rot":true},{"st":"长兴岛","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"下行","pt":"14:03","tr":"","rot":false},{"st":"陈家镇","ban":"大四班","seq":1,"t":"17:15","w":"驾驶","p":"陈家镇站下行","pt":"17:41","tr":"22008","rot":true},{"st":"陈家镇","ban":"大四班","seq":2,"t":"17:15","w":"站台监护","p":"下行","pt":"17:41","tr":"","rot":true},{"st":"陈家镇","ban":"大四班","seq":3,"t":"17:15","w":"站台监护","p":"上行","pt":"17:41","tr":"","rot":true},{"st":"陈家镇","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"下行","pt":"14:34","tr":"","rot":false},{"st":"东滩","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"东滩站下行","pt":"16:36","tr":"22013","rot":true},{"st":"东滩","ban":"大四班","seq":2,"t":"16:15","w":"站台监护","p":"","pt":"16:36","tr":"","rot":true},{"st":"东滩","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:49","tr":"","rot":false},{"st":"裕安路","ban":"大四班","seq":1,"t":"16:30","w":"驾驶","p":"裕安站下行","pt":"17:12","tr":"22015","rot":true},{"st":"裕安路","ban":"大四班","seq":2,"t":"16:45","w":"驾驶","p":"裕安站下行","pt":"17:16","tr":"22009","rot":true},{"st":"裕安路","ban":"大四班","seq":3,"t":"16:45","w":"站台监护","p":"","pt":"17:00","tr":"","rot":true},{"st":"裕安路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:01","tr":"","rot":false}]},"hd_day":{"title":"日班及早班列控出勤表（13车跑图演练节假日）","rows":[{"st":"金吉路","ban":"大四班","seq":1,"t":"08:00","w":"驾驶","p":"金吉路站上行","pt":"08:21","tr":"22008","rot":true},{"st":"金吉路","ban":"大四班","seq":2,"t":"08:00","w":"驾驶","p":"金吉路站上行","pt":"08:37","tr":"22003","rot":true},{"st":"金吉路","ban":"大四班","seq":3,"t":"08:00","w":"站台监护","p":"","pt":"08:21","tr":"","rot":true},{"st":"金吉路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:43","tr":"","rot":false},{"st":"申江路","ban":"大四班","seq":1,"t":"07:30","w":"驾驶","p":"申江路站下行","pt":"07:54","tr":"22006","rot":true},{"st":"申江路","ban":"大四班","seq":2,"t":"07:30","w":"站台监护","p":"","pt":"07:54","tr":"","rot":true},{"st":"申江路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:16","tr":"","rot":false},{"st":"高宝路","ban":"大四班","seq":1,"t":"07:15","w":"驾驶","p":"高宝路站上行","pt":"07:40","tr":"22005","rot":true},{"st":"高宝路","ban":"大四班","seq":2,"t":"07:15","w":"站台监护","p":"","pt":"07:40","tr":"","rot":true},{"st":"高宝路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"07:13","tr":"","rot":false},{"st":"凌空北路","ban":"大四班","seq":1,"t":"07:45","w":"驾驶","p":"凌空北路站上行","pt":"08:01","tr":"22007","rot":true},{"st":"凌空北路","ban":"大四班","seq":2,"t":"07:45","w":"驾驶","p":"凌空北路站下行","pt":"08:03","tr":"22001","rot":true},{"st":"凌空北路","ban":"大四班","seq":3,"t":"07:45","w":"站台监护","p":"","pt":"08:00","tr":"","rot":true},{"st":"凌空北路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:24","tr":"","rot":false},{"st":"长兴岛","ban":"大四班","seq":1,"t":"07:45","w":"驾驶","p":"长兴岛站上行","pt":"08:02","tr":"22002","rot":true},{"st":"长兴岛","ban":"大四班","seq":2,"t":"07:45","w":"站台监护","p":"下行","pt":"08:00","tr":"","rot":true},{"st":"长兴岛","ban":"大四班","seq":3,"t":"07:45","w":"站台监护","p":"上行","pt":"08:02","tr":"","rot":true},{"st":"长兴岛","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"下行","pt":"06:24","tr":"","rot":false},{"st":"陈家镇","ban":"大四班","seq":1,"t":"07:45","w":"驾驶","p":"陈家镇站下行","pt":"08:00","tr":"22011","rot":true},{"st":"陈家镇","ban":"大四班","seq":2,"t":"07:45","w":"站台监护","p":"下行","pt":"08:00","tr":"","rot":true},{"st":"陈家镇","ban":"大四班","seq":3,"t":"07:45","w":"站台监护","p":"上行","pt":"08:00","tr":"","rot":true},{"st":"陈家镇","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"下行","pt":"06:00","tr":"","rot":false},{"st":"东滩","ban":"大四班","seq":1,"t":"07:45","w":"驾驶","p":"东滩站上行","pt":"08:01","tr":"22012","rot":true},{"st":"东滩","ban":"大四班","seq":2,"t":"07:45","w":"站台监护","p":"","pt":"08:01","tr":"","rot":true},{"st":"东滩","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:36","tr":"","rot":false},{"st":"裕安路","ban":"大四班","seq":1,"t":"07:45","w":"站台监护","p":"","pt":"08:00","tr":"","rot":true},{"st":"裕安路","ban":"大四班","seq":2,"t":"07:45","w":"车站其他任务","p":"","pt":"08:00","tr":"","rot":true},{"st":"裕安路","ban":"大四班","seq":3,"t":"08:15","w":"站台监护","p":"","pt":"08:32","tr":"","rot":true},{"st":"裕安路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"07:12","tr":"","rot":false}]},"hd_night":{"title":"夜班及中班列控出勤表（13车跑图演练节假日）","rows":[{"st":"金吉路","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"金吉路站上行","pt":"16:37","tr":"22003","rot":true},{"st":"金吉路","ban":"大四班","seq":2,"t":"17:15","w":"驾驶","p":"金吉路站上行","pt":"17:41","tr":"22008","rot":true},{"st":"金吉路","ban":"大四班","seq":3,"t":"16:30","w":"站台监护","p":"","pt":"16:52","tr":"","rot":true},{"st":"金吉路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:46","tr":"","rot":false},{"st":"申江路","ban":"大四班","seq":1,"t":"17:00","w":"驾驶","p":"申江路站下行","pt":"17:14","tr":"22006","rot":true},{"st":"申江路","ban":"大四班","seq":2,"t":"17:00","w":"站台监护","p":"","pt":"17:14","tr":"","rot":true},{"st":"申江路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:19","tr":"","rot":false},{"st":"高宝路","ban":"大四班","seq":1,"t":"16:30","w":"驾驶","p":"高宝路站下行","pt":"16:48","tr":"22005","rot":true},{"st":"高宝路","ban":"大四班","seq":2,"t":"16:30","w":"站台监护","p":"","pt":"16:48","tr":"","rot":true},{"st":"高宝路","ban":"早中班","seq":"中班","t":"13:53","w":"站台监护","p":"","pt":"13:53","tr":"","rot":false},{"st":"凌空北路","ban":"大四班","seq":1,"t":"16:30","w":"驾驶","p":"凌空北路站下行","pt":"16:59","tr":"22007","rot":true},{"st":"凌空北路","ban":"大四班","seq":2,"t":"17:00","w":"驾驶","p":"凌空北路站下行","pt":"17:23","tr":"22001","rot":true},{"st":"凌空北路","ban":"大四班","seq":3,"t":"16:30","w":"站台监护","p":"","pt":"16:59","tr":"","rot":true},{"st":"凌空北路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:04","tr":"","rot":false},{"st":"长兴岛","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"长兴岛站下行","pt":"16:42","tr":"22002","rot":true},{"st":"长兴岛","ban":"大四班","seq":2,"t":"16:45","w":"站台监护","p":"下行","pt":"17:00","tr":"","rot":true},{"st":"长兴岛","ban":"大四班","seq":3,"t":"16:45","w":"站台监护","p":"上行","pt":"17:00","tr":"","rot":true},{"st":"长兴岛","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"下行","pt":"14:02","tr":"","rot":false},{"st":"陈家镇","ban":"大四班","seq":1,"t":"16:45","w":"驾驶","p":"陈家镇站上行","pt":"17:00","tr":"22011","rot":true},{"st":"陈家镇","ban":"大四班","seq":2,"t":"17:00","w":"驾驶","p":"陈家镇站下行","pt":"17:20","tr":"22011","rot":true},{"st":"陈家镇","ban":"大四班","seq":3,"t":"16:45","w":"站台监护","p":"上行","pt":"17:00","tr":"","rot":true},{"st":"陈家镇","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"下行","pt":"14:25","tr":"","rot":false},{"st":"东滩","ban":"大四班","seq":1,"t":"17:00","w":"驾驶","p":"东滩站上行","pt":"17:21","tr":"22012","rot":true},{"st":"东滩","ban":"大四班","seq":2,"t":"17:00","w":"站台监护","p":"","pt":"17:21","tr":"","rot":true},{"st":"东滩","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:36","tr":"","rot":false},{"st":"裕安路","ban":"大四班","seq":1,"t":"16:30","w":"站台监护","p":"","pt":"16:47","tr":"","rot":true},{"st":"裕安路","ban":"大四班","seq":2,"t":"16:45","w":"车站其他任务","p":"","pt":"17:00","tr":"","rot":true},{"st":"裕安路","ban":"大四班","seq":3,"t":"16:30","w":"驾驶","p":"裕安站下行","pt":"16:47","tr":"22010","rot":true},{"st":"裕安路","ban":"早中班","seq":"中班","t":"13:52","w":"站台监护","p":"","pt":"13:52","tr":"","rot":false}]}},"teams":{"金吉路":["潘伟强","张玮烨","张伟康"],"申江路":["周易","张逸辰"],"高宝路":["沈辉","刘安邦"],"凌空北路":["王沈豪","吴文哲","万俊杰"],"长兴岛":["潘忆帆","沈晨俊","王博元"],"陈家镇":["张彦铭","陈哲荣","李硕文"],"东滩":["陈思阳","顾正轩"],"裕安路":["李天豪","龚佳伟","沙义杰"]},"yard":{"wd":[{"title":"东靖路车场（13车跑图演练）工作日出库表","rows":[{"st":"凌空北路站","tr":"22003","c":"05:30:07","d":"05:25:07","e":"04:55:07","f":"04:25:07","note":"巡道（凌-金）\n首班车（金-裕）","h":"22014","i":"22012"},{"st":"金吉路站","tr":"22004","c":"05:41:46","d":"05:36:46","e":"05:06:46","f":"04:36:46","note":"备车无人值乘出库","h":"","i":""},{"st":"金吉路站","tr":"22005","c":"05:49:46","d":"05:44:46","e":"05:14:46","f":"04:44:46","note":"","h":"22012","i":"22008"},{"st":"高宝路站","tr":"22007","c":"06:08:17","d":"06:03:17","e":"05:33:17","f":"05:03:17","note":"","h":"22007","i":"金吉轮乘"},{"st":"裕安路站","tr":"22009","c":"06:14:39","d":"06:09:39","e":"04:55:07","f":"04:25:07","note":"库内热备","h":"22015","i":"22006"},{"st":"长兴岛站","tr":"22010","c":"06:20:32","d":"06:15:32","e":"05:45:32","f":"05:15:32","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"22014","c":"16:49:39","d":"16:44:39","e":"16:14:39","f":"","note":"晚高峰出库","h":"","i":""},{"st":"长兴岛站","tr":"22016","c":"21:40:42","d":"21:35:42","e":"21:05:42","f":"","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"","c":"","d":"","e":"","f":"","note":"工22003/双22007\n无人值守回库","h":"","i":""}]},{"title":"陈家镇车场（13车跑图演练）工作日出库表","rows":[{"st":"长兴岛站","tr":"22002","c":"05:15:32","d":"05:10:32","e":"04:40:32","f":"04:10:32","note":"巡道（裕-凌）","h":"22002","i":"22002"},{"st":"申江路站","tr":"22006","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"首班车（裕-金）","h":"22006","i":"22001"},{"st":"陈家镇站","tr":"22008","c":"06:09:07","d":"06:04:07","e":"05:34:07","f":"05:04:07","note":"","h":"22008","i":"22011"},{"st":"金吉路站","tr":"22012","c":"06:26:10","d":"06:21:10","e":"05:51:10","f":"05:21:10","note":"","h":"22005","i":"22003"},{"st":"东滩站","tr":"22013","c":"06:33:10","d":"06:28:10","e":"04:40:32","f":"04:10:32","note":"库内热备","h":"22013","i":"22005"},{"st":"裕安路站","tr":"22015","c":"17:09:15","d":"17:04:15","e":"16:34:15","f":"","note":"晚高峰出库","h":"","i":""},{"st":"凌空北路站","tr":"22017","c":"21:54:35","d":"21:49:35","e":"21:19:35","f":"","note":"末班车无人值乘出库","h":"","i":""},{"st":"裕安路站","tr":"22011","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"跟车出库至长兴岛\n值乘过夜车","h":"22009","i":"22010"}]}],"hd":[{"title":"东靖路车场（13车跑图演练）节假日出库表","rows":[{"st":"金吉路站","tr":"22003","c":"05:30:07","d":"05:25:07","e":"04:55:07","f":"04:25:07","note":"巡道（凌-金）\n首班车（金-裕）","h":"22012","i":"22008"},{"st":"金吉路站","tr":"22004","c":"05:41:46","d":"05:36:46","e":"05:06:46","f":"04:36:46","note":"备车无人值乘出库","h":"","i":""},{"st":"高宝路站","tr":"22005","c":"05:49:46","d":"05:44:46","e":"05:14:46","f":"04:44:46","note":"","h":"22007","i":"金吉轮乘"},{"st":"凌空北路站","tr":"22007","c":"06:11:29","d":"06:06:29","e":"04:55:07","f":"04:25:07","note":"库内热备","h":"22014","i":"22012"},{"st":"长兴岛站","tr":"22009","c":"06:22:09","d":"06:17:09","e":"05:47:09","f":"05:17:09","note":"备车无人值乘出库","h":"","i":""},{"st":"长兴岛站","tr":"22014","c":"22:38:42","d":"22:33:42","e":"22:03:42","f":"","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"","c":"","d":"","e":"","f":"","note":"工22003/双22007\n无人值守回库","h":"","i":""},{"st":"裕安路站","tr":"","c":"","d":"","e":"","f":"","note":"裕安2回裕安待命","h":"22015","i":"22006"}]},{"title":"陈家镇车场（13车跑图演练）节假日出库表","rows":[{"st":"长兴岛站","tr":"22002","c":"05:17:13","d":"05:12:13","e":"04:42:13","f":"04:12:13","note":"巡道（裕-凌）","h":"22002","i":"22002"},{"st":"申江路站","tr":"22006","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"首班车（裕-金）","h":"22006","i":"22001"},{"st":"金吉路站","tr":"22008","c":"06:17:57","d":"06:12:57","e":"05:42:57","f":"05:12:57","note":"","h":"22005","i":"22003"},{"st":"陈家镇站","tr":"22011","c":"06:27:51","d":"06:22:51","e":"05:52:51","f":"05:22:51","note":"","h":"22008","i":"22011"},{"st":"东滩站","tr":"22012","c":"06:44:54","d":"06:39:54","e":"04:42:13","f":"04:12:13","note":"库内热备","h":"22013","i":"22005"},{"st":"凌空北路站","tr":"22013","c":"21:54:35","d":"21:49:35","e":"21:19:35","f":"","note":"末班车无人值乘出库","h":"","i":""},{"st":"裕安路站","tr":"22010","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"跟车出库至长兴岛\n值乘过夜车","h":"22009","i":"22010"}]}]}};
+  var ANCHOR = new Date(2026, 11, 1);
+  var SHIFTS = ['day','night','rest','rest'];
+  var WD = ['日','一','二','三','四','五','六'];
+  var STORE = 'lk_roster_overrides_v1';
+
+  var $ = function(s){ return document.querySelector(s); };
+  var pad = function(n){ return String(n).padStart(2,'0'); };
+  var mod = function(n,m){ return ((n % m) + m) % m; };
+  var keyOf = function(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+  var parseKey = function(k){ var p=k.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); };
+  var dayDiff = function(a,b){
+    return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())
+                    - Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/86400000);
+  };
+
+  var overrides = {};
+  try { overrides = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ overrides = {}; }
+  var persist = function(){ try { localStorage.setItem(STORE, JSON.stringify(overrides)); } catch(e){} };
+
+  var now = new Date();
+  var todayKey = keyOf(now);
+  var state = { y: now.getFullYear(), m: now.getMonth(), sel: todayKey, view: null, tab: 'roster' };
+
+  function shiftOf(d){
+    var diff = dayDiff(d, ANCHOR);
+    return { diff: diff, cycle: Math.floor(diff/4), pos: mod(diff,4), shift: SHIFTS[mod(diff,4)] };
+  }
+  function typeOf(d){
+    var o = overrides[keyOf(d)];
+    if (o === 'wd' || o === 'hd') return o;
+    var w = d.getDay();
+    return (w === 0 || w === 6) ? 'hd' : 'wd';
+  }
+  function teamOf(st){ return DATA.teams[st] || []; }
+  function nameFor(st, seq, cycle){
+    var t = teamOf(st);
+    if (!t.length) return '';
+    return t[mod(seq - 1 - cycle, t.length)];
+  }
+  function shiftLabel(s){ return s === 'day' ? '白班' : s === 'night' ? '夜班' : '休息'; }
+  function shiftShort(s){ return s === 'day' ? '白' : s === 'night' ? '夜' : '休'; }
+
+  /* ---------------- calendar ---------------- */
+  function renderCalendar(){
+    $('#monthLabel').textContent = state.y + '年' + (state.m + 1) + '月';
+    var first = new Date(state.y, state.m, 1);
+    var days = new Date(state.y, state.m + 1, 0).getDate();
+    var lead = (first.getDay() + 6) % 7;
+    var html = '';
+    for (var i = 0; i < lead; i++) html += '<div class="cell out"></div>';
+    for (var day = 1; day <= days; day++){
+      var d = new Date(state.y, state.m, day);
+      var k = keyOf(d);
+      var info = shiftOf(d);
+      var cls = ['cell', 'sh-' + info.shift];
+      if (d.getDay() === 6) cls.push('sat');
+      if (d.getDay() === 0) cls.push('sun');
+      if (k === state.sel) cls.push('sel');
+      if (k === todayKey) cls.push('today');
+      if (overrides[k]) cls.push('ov');
+      html += '<button class="' + cls.join(' ') + '" data-key="' + k + '" aria-label="' +
+              (d.getMonth()+1) + '月' + day + '日 ' + shiftLabel(info.shift) + '">' +
+              '<span class="d">' + day + '</span>' +
+              '<span class="badge">' + shiftShort(info.shift) + '</span></button>';
+    }
+    $('#grid').innerHTML = html;
+  }
+
+  function changeMonth(delta){
+    var d = new Date(state.y, state.m + delta, 1);
+    state.y = d.getFullYear(); state.m = d.getMonth();
+    renderCalendar();
+    renderUpcoming();
+  }
+
+  /* ---------------- detail sheet ---------------- */
+  function tableKey(type, shift){
+    return (type === 'hd' ? 'hd' : 'wd') + '_' + (shift === 'day' ? 'day' : 'night');
+  }
+
+  function timeLine(r){
+    var parts = [];
+    if (r.t)  parts.push('<b>' + r.t + '</b> 出勤');
+    if (r.pt) parts.push('<b>' + r.pt + '</b> 接班');
+    if (r.tr) parts.push('车次 <b>' + r.tr + '</b>');
+    return parts.join('<i>·</i>');
+  }
+
+  function rosterHTML(d, info, type){
+    if (info.shift === 'rest') return restHTML(d, info, type);
+    var tk = tableKey(type, info.shift);
+    var rows = (DATA.tables[tk] || {}).rows || [];
+    var groups = [], cur = null;
+    rows.forEach(function(r){
+      if (!cur || cur.st !== r.st){ cur = { st: r.st, rows: [] }; groups.push(cur); }
+      cur.rows.push(r);
+    });
+    var names = groups.reduce(function(a,g){ return a + g.rows.filter(function(r){ return r.rot; }).length; }, 0);
+    var out = '<div class="sum">共 <b>' + groups.length + '</b> 个车站 · <b>' + names + '</b> 人值乘 · <b>' +
+              (type === 'hd' ? '双休日时刻' : '工作日时刻') + '</b></div>';
+
+    groups.forEach(function(g){
+      var big = g.rows.filter(function(r){ return r.rot; });
+      var mid = g.rows.filter(function(r){ return !r.rot; });
+      var meta = [];
+      if (big.length) meta.push('大四班 ' + big.length + ' 人');
+      if (mid.length) meta.push('早中班');
+      out += '<div class="stcard"><div class="stcard-h"><span class="stname">' + g.st +
+             '</span><span class="stmeta">' + meta.join(' · ') + '</span></div>';
+      big.forEach(function(r){
+        out += '<div class="prow"><span class="seq">' + r.seq + '</span><div class="pbody">' +
+               '<div class="pname">' + nameFor(g.st, r.seq, info.cycle) +
+               (r.w ? '<span class="tag">' + r.w + '</span>' : '') + '</div>' +
+               '<div class="ptime">' + timeLine(r) + '</div>' +
+               (r.p ? '<div class="pplace">接班地点 ' + r.p + '</div>' : '') +
+               '</div></div>';
+      });
+      mid.forEach(function(r){
+        out += '<div class="prow"><span class="seq mid">' + r.seq + '</span><div class="pbody">' +
+               '<div class="pname empty">早中班<span class="tag">' + (r.w || '') + '</span></div>' +
+               '<div class="ptime">' + timeLine(r) + '</div>' +
+               (r.p ? '<div class="pplace">' + r.p + '</div>' : '') +
+               '</div></div>';
+      });
+      out += '</div>';
+    });
+    return out;
+  }
+
+  function restHTML(d, info, type){
+    var n = new Date(d.getTime());
+    var nInfo = null;
+    for (var i = 1; i <= 4; i++){
+      n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+      nInfo = shiftOf(n);
+      if (nInfo.shift !== 'rest') break;
+    }
+    var nType = typeOf(n);
+    return '<div class="restcard">' +
+      '<div class="ico">☾</div>' +
+      '<h3>今日休息</h3>' +
+      '<p>大四班第 ' + (info.pos + 1) + ' 天（共 4 天）<br>' +
+      '下一班：' + (n.getMonth()+1) + '月' + n.getDate() + '日 周' + WD[n.getDay()] + ' · ' +
+      shiftLabel(nInfo.shift) + '（' + (nType === 'hd' ? '双休日' : '工作日') + '表）</p>' +
+      '<button class="nbtn" data-goto="' + keyOf(n) + '">查看下一班 ›</button>' +
+      '</div>';
+  }
+
+  function yardHTML(type){
+    var secs = DATA.yard[type] || [];
+    var out = '';
+    secs.forEach(function(sec){
+      var name = String(sec.title || '').split('（')[0];
+      out += '<div class="ych">' + name + '</div>';
+      sec.rows.forEach(function(r){
+        if (!r.tr && !r.c && !r.d && r.note){
+          out += '<div class="yrow note">' + r.note + '</div>';
+          return;
+        }
+        var yh = '';
+        if (r.h || r.i) yh = '<span class="yh">回库 ' + (r.h || '—') + (r.i ? ' / ' + r.i : '') + '</span>';
+        var cells = '';
+        if (r.c) cells += '<span><i>转换轨</i>' + r.c + '</span>';
+        if (r.d) cells += '<span><i>出库</i>' + r.d + '</span>';
+        if (r.e) cells += '<span><i>出勤</i>' + r.e + '</span>';
+        if (r.f) cells += '<span><i>叫班</i>' + r.f + '</span>';
+        out += '<div class="yrow"><div class="ytr">' + (r.tr || '—') + '</div><div class="ymain">' +
+               '<div class="y1">' + (r.st || '') + yh + '</div>' +
+               '<div class="y2">' + cells + '</div>' +
+               (r.note ? '<div class="y3">' + r.note + '</div>' : '') +
+               '</div></div>';
+      });
+    });
+    return out || '<div class="sum">暂无车场数据</div>';
+  }
+
+  function renderSheet(){
+    var d = parseKey(state.view);
+    var info = shiftOf(d);
+    var type = typeOf(d);
+    var dayName = '周' + WD[d.getDay()];
+    var isRest = info.shift === 'rest';
+    var dateTxt = (d.getFullYear() !== 2026 ? d.getFullYear() + '年' : '') +
+                  (d.getMonth()+1) + '月' + d.getDate() + '日';
+
+    var html = '<div class="ph"><div class="grab"></div>' +
+      '<div class="dhead">' +
+        '<button class="nav" data-nav="-1" aria-label="前一天">‹</button>' +
+        '<div class="dtitle"><div class="ddate">' + dateTxt +
+          '<small>' + dayName + '</small></div>' +
+          '<div class="dsub">' + (type === 'hd' ? '双休日表' : '工作日表') +
+          (isRest ? ' · 大四班休息' : ' · 大四班第 ' + (info.pos + 1) + ' 天') + '</div></div>' +
+        '<button class="nav" data-nav="1" aria-label="后一天">›</button>' +
+        '<button class="x" data-close aria-label="关闭">✕</button>' +
+      '</div>' +
+      '<div class="dchips">' +
+        '<span class="chip ' + info.shift + '">' + shiftLabel(info.shift) + '</span>' +
+        '<span class="chip">' + (type === 'hd' ? '双休日' : '工作日') + '</span>' +
+        '<button class="toggle" data-switch>' + (type === 'hd' ? '改为工作日表' : '改为双休日表') + '</button>' +
+      '</div></div>' +
+      '<div class="tabs">' +
+        '<button class="tab' + (state.tab === 'roster' ? ' on' : '') + '" data-tab="roster">出勤表</button>' +
+        '<button class="tab' + (state.tab === 'yard' ? ' on' : '') + '" data-tab="yard">车场表</button>' +
+      '</div>' +
+      '<div class="pb">' + (state.tab === 'yard' ? yardHTML(type) : rosterHTML(d, info, type)) + '</div>';
+    $('#panel').innerHTML = html;
+  }
+
+  function hashOf(key, tab){
+    return '#' + key + (tab === 'yard' ? '/yard' : '');
+  }
+  function hashTarget(){
+    var h = location.hash.replace('#','');
+    var m = h.match(/^(\d{4}-\d{2}-\d{2})(?:\/(yard|roster))?$/);
+    return m ? { key: m[1], tab: m[2] || 'roster' } : null;
+  }
+  function openSheet(k, tab){
+    state.view = k; state.sel = k; state.tab = tab || 'roster';
+    var d = parseKey(k);
+    if (d.getFullYear() !== state.y || d.getMonth() !== state.m){
+      state.y = d.getFullYear(); state.m = d.getMonth();
+    }
+    renderCalendar();
+    renderUpcoming();
+    renderSheet();
+    $('#sheet').classList.add('on');
+    document.body.classList.add('lock');
+    try { history.replaceState(null, '', hashOf(k, state.tab)); } catch(e){}
+  }
+  function closeSheet(){
+    $('#sheet').classList.remove('on');
+    document.body.classList.remove('lock');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+  }
+
+  /* ---------------- upcoming ---------------- */
+  function upcomingDates(n, base){
+    var out = [];
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+    for (var guard = 0; out.length < n && guard < 60; guard++){
+      var info = shiftOf(d);
+      if (info.shift !== 'rest') out.push({ d: new Date(d), info: info });
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    }
+    return out;
+  }
+  function renderUpcoming(){
+    var inThisMonth = (state.y === now.getFullYear() && state.m === now.getMonth());
+    var base = inThisMonth
+      ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
+      : new Date(state.y, state.m, 1);
+    var html = '';
+    upcomingDates(5, base).forEach(function(it){
+      var d = it.d, type = typeOf(d);
+      html += '<button class="up-row" data-key="' + keyOf(d) + '">' +
+        '<span class="up-d">' + (d.getMonth()+1) + '月' + d.getDate() + '日</span>' +
+        '<span class="up-w">周' + WD[d.getDay()] + '</span>' +
+        '<span class="chip ' + it.info.shift + '">' + shiftLabel(it.info.shift) + '</span>' +
+        '<span class="up-t">' + (type === 'hd' ? '双休日' : '工作日') + '</span>' +
+        '<span class="up-a">›</span></button>';
+    });
+    $('#upcoming').innerHTML = html;
+  }
+
+  /* ---------------- events ---------------- */
+  $('#prevMonth').addEventListener('click', function(){ changeMonth(-1); });
+  $('#nextMonth').addEventListener('click', function(){ changeMonth(1); });
+  $('#todayBtn').addEventListener('click', function(){
+    state.y = now.getFullYear(); state.m = now.getMonth(); state.sel = todayKey;
+    renderCalendar(); renderUpcoming();
+  });
+  $('#grid').addEventListener('click', function(e){
+    var el = e.target.closest('.cell[data-key]');
+    if (el) openSheet(el.dataset.key);
+  });
+  $('#upcoming').addEventListener('click', function(e){
+    var el = e.target.closest('[data-key]');
+    if (el) openSheet(el.dataset.key);
+  });
+
+  $('#panel').addEventListener('click', function(e){
+    var t = e.target;
+    if (t.closest('[data-close]')) return closeSheet();
+    var sw = t.closest('[data-switch]');
+    if (sw){
+      var d = parseKey(state.view), k = keyOf(d);
+      overrides[k] = typeOf(d) === 'hd' ? 'wd' : 'hd';
+      persist(); renderSheet(); renderCalendar();
+      return;
+    }
+    var tb = t.closest('[data-tab]');
+    if (tb){
+      state.tab = tb.dataset.tab;
+      renderSheet();
+      try { history.replaceState(null, '', hashOf(state.view, state.tab)); } catch(e){}
+      return;
+    }
+    var nav = t.closest('[data-nav]');
+    if (nav){
+      var cur = parseKey(state.view);
+      var nd = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + Number(nav.dataset.nav));
+      openSheet(keyOf(nd));
+      return;
+    }
+    var go = t.closest('[data-goto]');
+    if (go) return openSheet(go.dataset.goto);
+  });
+  $('#sheet').addEventListener('click', function(e){
+    if (e.target === $('#sheet')) closeSheet();
+  });
+
+  var sx = null;
+  var cal = $('#cal');
+  cal.addEventListener('touchstart', function(e){
+    if (e.touches.length === 1) sx = e.touches[0].clientX;
+  }, {passive:true});
+  cal.addEventListener('touchend', function(e){
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    sx = null;
+    if (Math.abs(dx) > 55) changeMonth(dx > 0 ? -1 : 1);
+  }, {passive:true});
+
+  window.addEventListener('hashchange', function(){
+    var t = hashTarget();
+    if (t) openSheet(t.key, t.tab); else closeSheet();
+  });
+
+  /* ---------------- boot ---------------- */
+  renderCalendar();
+  renderUpcoming();
+  var t0 = hashTarget();
+  if (t0) openSheet(t0.key, t0.tab);
+})();
+</script>
+</body>
+</html>
