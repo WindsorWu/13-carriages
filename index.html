@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -34,7 +34,8 @@ button{font-family:inherit; cursor:pointer}
 /* ---------- hero ---------- */
 .hero{
   background:radial-gradient(130% 120% at 0% 0%,#3b82f6 0%,#1d4ed8 46%,#1e3a8a 100%);
-  color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 46px;
+  color:#fff;padding:16px 18px 46px;
+  padding:calc(16px + env(safe-area-inset-top)) 18px 46px;
   border-radius:0 0 26px 26px;
 }
 .brand{display:flex;align-items:center;gap:10px}
@@ -61,12 +62,14 @@ button{font-family:inherit; cursor:pointer}
   box-shadow:0 16px 36px -16px rgba(15,23,42,.38),0 2px 8px rgba(15,23,42,.05);
   position:relative;z-index:2;
 }
-.wk{display:grid;grid-template-columns:repeat(7,1fr);padding:2px 0 8px}
-.wk span{text-align:center;font-size:11px;font-weight:600;color:#9aa8ba}
+.wk{display:flex;margin:0 -2px;padding:2px 0 8px}
+.wk span{width:14.2857%;box-sizing:border-box;padding:0 2px;text-align:center;font-size:11px;font-weight:600;color:#9aa8ba}
 .wk span:last-child{color:#f87171}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid{display:flex;flex-wrap:wrap;margin:-2px}
+.cw{width:14.2857%;box-sizing:border-box;padding:2px}
 .cell{
   position:relative;border:1px solid transparent;background:var(--rest-bg);border-radius:12px;
+  width:100%;box-sizing:border-box;
   min-height:58px;padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:4px;
   color:inherit;transition:transform .12s ease,background .15s;-webkit-tap-highlight-color:transparent;
 }
@@ -144,7 +147,8 @@ details[open] summary::after{transform:rotate(90deg)}
 .tab{flex:1;padding:8px 0;border-radius:10px;border:none;background:#f4f7fc;color:#64748b;font-size:13px;font-weight:650;transition:background .15s,color .15s}
 .tab.on{background:var(--brand);color:#fff}
 .pb{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:12px 12px calc(20px + env(safe-area-inset-bottom));background:#f7f9fc}
+  padding:12px 12px 20px;background:#f7f9fc}
+.pb{padding:12px 12px calc(20px + env(safe-area-inset-bottom))}
 .sum{font-size:11.5px;color:#93a1b5;padding:0 3px 9px;display:flex;gap:8px;align-items:center}
 .sum b{color:#5a6b83;font-weight:650}
 
@@ -186,12 +190,92 @@ details[open] summary::after{transform:rotate(90deg)}
 .ymain{flex:1;min-width:0}
 .y1{font-size:13px;font-weight:600;color:#243449;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .yh{font-size:10.5px;font-weight:600;color:#7c8aa0;background:#f3f6fa;padding:1px 6px;border-radius:5px}
-.y2{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:11.5px;color:#5f7089;
-  margin-top:4px;font-variant-numeric:tabular-nums}
+.y2{display:flex;flex-wrap:wrap;font-size:11.5px;color:#5f7089;
+  margin-top:2px;font-variant-numeric:tabular-nums}
 .y2 i{font-style:normal;color:#a3b0c2;margin-right:4px}
-.y2 span{white-space:nowrap}
+.y2 span{width:50%;box-sizing:border-box;padding:2px 0;white-space:nowrap}
 .y3{font-size:11.5px;color:#93a1b5;margin-top:4px;white-space:pre-line;line-height:1.5}
 .yrow.note{background:#fbfcfe;border-style:dashed;color:#8494a9;font-size:12px;padding:9px 11px;display:block}
+/* ---------- v2 additions ---------- */
+.brand .mebtn{margin-left:auto;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+  color:#fff;font-size:12px;font-weight:650;padding:7px 11px;border-radius:10px;letter-spacing:.02em}
+.brand .mebtn:active{background:rgba(255,255,255,.3)}
+.mecard{margin:12px 14px 0;background:#fff;border:1px solid #e8eef7;border-radius:16px;padding:12px 14px;
+  text-align:left;width:calc(100% - 28px);display:block;color:inherit;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.mecard .mh{font-size:11.5px;font-weight:700;color:#8494a9;letter-spacing:.06em;display:flex;align-items:center;margin-bottom:7px}
+.mecard .mh b{margin-left:auto;color:#2563eb;font-size:11.5px;font-weight:650;letter-spacing:0}
+.mecard .md{font-size:15px;font-weight:700;color:#101b2d;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.mecard .md small{font-size:11.5px;font-weight:600;color:#93a1b5}
+.mecard .mm{font-size:12.5px;color:#3f5168;line-height:1.75;font-variant-numeric:tabular-nums}
+.mecard .mm i{font-style:normal;font-size:9.5px;font-weight:700;color:#fff;background:#94a3b8;
+  border-radius:4px;padding:1px 4px;margin-right:6px;vertical-align:1px}
+.mecard .mm i.dr{background:#cbd5e1}
+.mecard.empty{color:#8a98ab;font-size:13px;line-height:1.6}
+.mecard.empty b{color:#2563eb}
+
+/* pair lines inside roster */
+.pair{font-size:12.5px;color:#3f5168;line-height:1.7;font-variant-numeric:tabular-nums;
+  display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.pair i{font-style:normal;font-size:9.5px;font-weight:700;color:#fff;background:#94a3b8;border-radius:4px;
+  padding:1px 4px;flex:0 0 auto}
+.pair i.dr{background:#cbd5e1}
+.pair b{color:#0f172a;font-weight:700}
+.pair em{font-style:normal;color:#67788f}
+.pair .dotx{color:#d4dce6;margin:0 2px}
+details.tk{background:transparent;border:0;border-radius:0;padding:0;margin:5px 0 0}
+details.tk summary{list-style:none;font-size:11.5px;font-weight:600;color:#2563eb;cursor:pointer;
+  display:inline-flex;align-items:center;gap:3px;padding:0;margin:0}
+details.tk summary::-webkit-details-marker{display:none}
+details.tk summary::after{content:"›";display:inline-block;margin:0;color:#2563eb;font-size:13px;line-height:1;
+  transition:transform .15s}
+details.tk[open] summary::after{transform:rotate(90deg)}
+.trnum{color:#1d4ed8;font-weight:650}
+.tlist{margin:6px 0 2px;border-left:2px solid #eef3fa;padding-left:8px}
+.titem{display:flex;gap:6px;font-size:11.5px;color:#67788f;padding:2.5px 0;line-height:1.5;
+  font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.titem .tt{color:#334155;font-weight:650;flex:0 0 auto}
+.titem .tw{color:#243449;font-weight:600}
+.titem .tr{color:#1d4ed8;font-weight:650}
+.titem .tp{color:#93a1b5}
+.tag.me{background:#dbeafe;color:#1d4ed8}
+.badge2{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;margin-left:6px}
+.me-hl{border-left:3px solid #2563eb;margin-left:-12px;padding-left:9px;background:#f7faff;border-radius:0 8px 8px 0}
+
+/* picker */
+.pick .panel{height:auto;max-height:82vh}
+.pk-h{padding:10px 16px 6px}
+.pk-h h3{margin:0 0 3px;font-size:15px}
+.pk-h p{margin:0;font-size:12px;color:#93a1b5}
+.pk-list{padding:6px 12px calc(14px + env(safe-area-inset-bottom));overflow:auto}
+.pk-st{font-size:11.5px;font-weight:700;color:#8494a9;margin:10px 2px 5px}
+.pk-row{display:flex;flex-wrap:wrap;gap:7px}
+.pk-b{border:1px solid #e6ecf4;background:#fff;border-radius:10px;padding:8px 12px;font-size:13.5px;
+  font-weight:600;color:#243449}
+.pk-b.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.pk-clear{margin:14px 2px 0;background:none;border:none;color:#93a1b5;font-size:12.5px;text-decoration:underline}
+
+/* data sheet */
+.gearbtn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.22);color:#fff;font-size:15px;line-height:1;
+  display:flex;align-items:center;justify-content:center;margin-left:8px;flex:0 0 auto}
+.gearbtn:active{background:rgba(255,255,255,.3)}
+.dstat{font-size:12.5px;color:#5a6b83;background:#f4f7fc;border-radius:11px;padding:10px 12px;margin-bottom:14px;line-height:1.6}
+.dstat b{color:#1d4ed8;font-weight:650}
+.impbtn{display:block;width:100%;padding:13px 14px;border-radius:12px;background:#1d4ed8;color:#fff;
+  font-size:14px;font-weight:650;margin-bottom:10px;border:none;text-align:left}
+.impbtn:active{background:#1e40af}
+.impbtn span{float:right;opacity:.7;font-weight:400;font-size:12px}
+.impbtn.ghost{background:#f1f5f9;color:#475569;font-weight:600}
+.impnote{font-size:11.5px;color:#93a1b5;line-height:1.75;margin:6px 2px 0}
+.impmsg{font-size:12.5px;border-radius:10px;padding:9px 11px;margin-bottom:12px;display:none}
+.impmsg.ok{display:block;background:#e8f7ee;color:#157347}
+.impmsg.err{display:block;background:#fdeaea;color:#b3261e}
+
+/* shift colors: nightout */
+.cell.sh-nout{background:#f0fbfa}
+.cell.sh-nout .badge{background:#c8f0ec;color:#0f766e}
+.dot.nout{background:#14b8a6}
+.chip.nout{background:#c8f0ec;color:#0f766e}
 </style>
 </head>
 <body>
@@ -203,6 +287,8 @@ details[open] summary::after{transform:rotate(90deg)}
         <div class="b1">列控出勤表</div>
         <div class="b2">13车跑图演练 · 大四班轮转</div>
       </div>
+      <button class="mebtn" id="meBtn">我是谁</button>
+      <button class="gearbtn" id="dataBtn" aria-label="数据更新">⚙</button>
     </div>
     <div class="monthbar">
       <button class="mb" id="prevMonth" aria-label="上个月">‹</button>
@@ -218,9 +304,12 @@ details[open] summary::after{transform:rotate(90deg)}
     <div class="legend">
       <span class="lg"><i class="dot day"></i>白班</span>
       <span class="lg"><i class="dot night"></i>夜班</span>
+      <span class="lg"><i class="dot nout"></i>夜出</span>
       <span class="lg"><i class="dot rest"></i>休息</span>
     </div>
   </main>
+
+  <section class="mecard" id="meCard"></section>
 
   <section class="up">
     <div class="up-h">接下来</div>
@@ -231,49 +320,290 @@ details[open] summary::after{transform:rotate(90deg)}
     <details>
       <summary>排班规则与说明</summary>
       <ul class="rules">
-        <li><b>大四班 4 天一轮</b>：第 1 天白班 → 第 2 天夜班 → 第 3、4 天休息，循环往复。</li>
+        <li><b>大四班 4 天一轮</b>：第 1 天白班 → 第 2 天夜班 → 第 3 天夜出班 → 第 4 天休息。</li>
+        <li><b>夜出班</b>：夜班后一天的凌晨班，按任务表在 05:00–08:30 之间出库、接管列车，交车后下班。</li>
         <li><b>起算点</b>：以 12 月 1 日为第 1 轮第 1 天（白班），每 4 天进入下一轮。</li>
-        <li><b>每轮顺延一位</b>：同一车站 2–3 人，本轮排 1 号，下一轮排 2 号，依此类推绕回。</li>
-        <li><b>同轮白夜同序</b>：同一轮里白班表与夜班表的姓名排序一致。</li>
-        <li><b>两套时刻</b>：周一至周五用「工作日」表，周六、周日用「双休日」表。</li>
-        <li><b>法定节假日 / 调休</b>：在当天详情里点「改为…表」即可单独指定，设置保存在本机。</li>
-        <li>数据取自 12月1-2日、12月5-6日两份出勤表；早中班人员原表未列，故显示为「早中班」。</li>
+        <li><b>每轮顺延一位</b>：同一车站 2–3 人，本轮排 1 号，下一轮排 2 号，依此类推绕回；同日白班、夜班、夜出班同序。</li>
+        <li><b>接车 / 交车</b>：每人当班的第一个「接车时间＋地点」和最后一个「交车时间＋地点」，展开可看整条任务链。</li>
+        <li><b>两套时刻</b>：周一至周五用「工作日」表，周六、周日用「双休日」表；法定节假日 / 调休可在详情里单独切换。</li>
+        <li>数据取自 2.1 版列控任务表（8 个车站）；如提供双休日任务表，周六周日会自动改用那一套，早中班人员原表未列姓名。</li>
       </ul>
     </details>
   </section>
 </div>
 
-<div class="sheet" id="sheet">
-  <div class="panel" id="panel"></div>
-</div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="sheet pick" id="picker"><div class="panel" id="pickPanel"></div></div>
+<div class="sheet pick" id="dataSheet"><div class="panel" id="dataPanel"></div></div>
+<input type="file" id="fileTasks" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<input type="file" id="fileNames" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
 
+<script>!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads").Worker}catch(e){}exports.default=e?function(r,n,o,a,s){var u=!1,i=new e(r+t,{eval:!0}).on("error",(function(e){return s(e,null)})).on("message",(function(e){return s(null,e)})).on("exit",(function(e){e&&!u&&s(Error("exited with code "+e),null)}));return i.postMessage(o,a),i.terminate=function(){return u=!0,e.prototype.terminate.call(i)},i}:function(e,t,r,n,o){setImmediate((function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)}));var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var l=a(o,0),c=l.b,p=l.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],l=n-t[o],c=u[t[o]-1]++<<l,p=c|(1<<l)-1;c<=p;++c)a[v[c]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var e=Error(n||C[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return e||new n(0);var l=!e,p=l||2!=r.i,v=r.i;l&&(e=new n(3*u));var d=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(J=T(m)+4)-4]|t[J-3]<<8,q=J+Z;if(q>u){v&&I(0);break}p&&d(b+Z),e.set(t.subarray(J,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var H=new n(L),j=new n(19),N=0;N<G;++N)j[s[N]]=S(t,m+3*N,7);m+=3*G;var P=M(j),B=(1<<P)-1,Y=y(j,P,1);for(N=0;N<L;){var J,K=Y[S(t,m,B)];if(m+=15&K,(J=K>>4)<16)H[N++]=J;else{var Q=0,R=0;for(16==J?(R=3+S(t,m,3),m+=2,Q=H[N-1]):17==J?(R=3+S(t,m,7),m+=3):18==J&&(R=11+S(t,m,127),m+=7);R--;)H[N++]=Q}}var V=H.subarray(0,O),W=H.subarray(O);C=M(V),U=M(W),w=y(V,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(Q=w[A(t,m)&X])>>4;if((m+=15&Q)>F){v&&I(0);break}if(Q||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[N=tt-257]))-1)+h[N],m+=it);var rt=z[A(t,m)&$],et=rt>>4;if(rt||I(3),m+=15&rt,W=c[et],et>3){var it=o[et];W+=A(t,m)&(1<<it)-1,m+=it}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=e.length&&l?D(e,0,b):e.subarray(0,b)},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},E=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},Z=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(!s)return{t:N,l:0};if(1==s){var u=new n(i[0].s+1);return u[i[0].s]=1,{t:u,l:1}}i.sort((function(t,n){return t.f-n.f})),i.push({s:-1,f:25001});var h=i[0],f=i[1],l=0,c=1,p=2;for(i[0]={s:-1,f:h.f+f.f,l:h,r:f};c!=s-1;)h=i[i[l].f<i[p].f?l++:p++],f=i[l!=c&&i[l].f<i[p].f?l++:p++],i[c++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(i[c-1],d,0);if(g>e){o=0;var y=0,m=g-e,b=1<<m;for(a.sort((function(t,n){return d[n.s]-d[t.s]||t.f-n.f}));o<s;++o){var w=a[o].s;if(!(d[w]>e))break;y+=b-(1<<g-d[w]),d[w]=e}for(y>>=m;y>0;){var x=a[o].s;d[x]<e?y-=1<<e-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==e&&(--d[z],++y)}g=e}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},G=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},L=function(t,n,r){var e=r.length,i=T(n+2);t[i]=255&e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},H=function(t,n,e,a,u,h,f,l,c,p,v){F(n,v++,e),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),H=0;H<T.length;++H)++q[31&T[H]];for(H=0;H<I.length;++H)++q[31&I[H]];for(var j=Z(q,7),N=j.t,P=j.l,B=19;B>4&&!N[s[B-1]];--B);var Y,J,K,Q,R=p+5<<3,V=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*B+G(q,N)+2*q[16]+3*q[17]+7*q[18];if(c>=0&&R<=V&&R<=W)return L(n,v,t.subarray(c,c+p));if(F(n,v,1+(W<V)),v+=2,W<V){Y=y(g,x,0),J=g,K=y(M,S,0),Q=M;var X=y(N,P,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,B-4),v+=14,H=0;H<B;++H)F(n,v+3*H,N[s[H]]);v+=3*B;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(H=0;H<tt.length;++H)F(n,v,X[rt=31&tt[H]]),v+=N[rt],rt>15&&(F(n,v,tt[H]>>5&127),v+=tt[H]>>12)}}else Y=w,J=m,K=z,Q=b;for(H=0;H<l;++H){var nt=a[H];if(nt>255){var rt;E(n,v,Y[257+(rt=nt>>18&31)]),v+=J[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;E(n,v,K[et]),v+=Q[et],et>3&&(E(n,v,nt>>5&8191),v+=o[et])}else E(n,v,Y[nt]),v+=J[nt]}return E(n,v,Y[256]),v+J[256]},j=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),N=new n(0),P=function(t,s,a,u,h,l){var c=l.z||t.length,v=new n(u+c+5*(1+Math.ceil(c/7e3))+h),d=v.subarray(u,v.length-h),g=l.l,y=7&(l.r||0);if(s){y&&(d[0]=l.r>>3);for(var m=j[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=l.p||new r(32768),k=l.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new e(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=l.i||0,q=0,O=l.w||0,G=0;Z+2<c;++Z){var N=A(Z),P=32767&Z,B=k[N];if(z[P]=B,k[N]=P,O<=Z){var Y=c-Z;if((F>7e3||q>24576)&&(Y>423||!g)){y=H(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var J=0;J<286;++J)I[J]=0;for(J=0;J<30;++J)U[J]=0}var K=2,Q=0,R=w,V=P-B&32767;if(Y>2&&N==A(Z-V))for(var W=Math.min(b,Y)-1,X=Math.min(32767,Z),$=Math.min(258,Y);V<=X&&--R&&P!=B;){if(t[Z+K]==t[Z+K-V]){for(var _=0;_<$&&t[Z+_]==t[Z+_-V];++_);if(_>K){if(K=_,Q=V,_>W)break;var tt=Math.min(V,_-2),nt=0;for(J=0;J<tt;++J){var rt=Z-V+J&32767,et=rt-z[rt]&32767;et>nt&&(nt=et,B=rt)}}}V+=(P=B)-(B=z[P])&32767}if(Q){C[q++]=268435456|f[K]<<18|p[Q];var it=31&f[K],ot=31&p[Q];E+=i[it]+o[ot],++I[257+it],++U[ot],O=Z+K,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<c;++Z)C[q++]=t[Z],++I[t[Z]];y=H(t,d,g,C,I,U,E,q,G,Z-G,y),g||(l.r=7&y|d[y/8|0]<<3,y-=7,l.h=k,l.p=z,l.i=Z,l.w=O)}else{for(Z=l.w||0;Z<c+g;Z+=65535){var st=Z+65535;st>=c&&(d[y/8|0]=g,st=c),y=L(d,y+1,t.subarray(Z,st))}l.i=c}return D(v,0,u+T(y)+h)},B=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),Y=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=B[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},J=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},K=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return P(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},Q=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},R=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var l in n+=h,a.prototype)n+=";"+u+".prototype."+l+"="+a.prototype[l];else n+=h}else r[u]=a}return n},V=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,e,i){if(!V[e]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=R(n[u],o,s);V[e]={c:R(n[a],o,s),e:s}}var h=Q({},V[e].e);return(0,t.default)(V[e].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",e,h,W(h),i)},$=function(){return[n,r,e,i,o,s,h,c,x,k,v,C,y,M,S,A,T,D,I,U,Tt,it,ot]},_=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,j,N,y,F,E,Z,q,O,G,L,H,T,D,P,K,kt,it]},tt=function(){return[pt,gt,ct,Y,B]},nt=function(){return[vt,dt]},rt=function(){return[yt,ct,J]},et=function(){return[mt]},it=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,e,i,o){var s=X(r,e,i,(function(t,n){s.terminate(),o(t,n)}));return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data.length?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush()}},ut=function(t,n,r,e,i,o,s){var a,u=X(t,e,i,(function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)}));u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],[t.buffer])},n.terminate=function(){u.terminate()},o&&(n.flush=function(){u.postMessage([])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},lt=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},ct=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ct(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=J();i.p(n.dictionary),ct(t,2,i.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e,32768-e.length),this.s.i=32768-e.length}}return t.prototype.p=function(t,n){this.ondata(K(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2)},t.prototype.flush=function(){this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),(function(t){var n=new wt(t.data);onmessage=at(n)}),6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],(function(t){return it(kt(t.data[0],t.data[1]))}),0,r)}function kt(t,n){return K(t,n||{},0,0)}_e.AsyncDeflate=xt,_e.deflate=zt,_e.deflateSync=kt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),(function(t){var n=new Mt(t.data);onmessage=at(n)}),7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],(function(t){return it(Tt(t.data[0],ot(t.data[1])))}),1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St,_e.inflate=At,_e.inflateSync=Tt;var Dt=function(){function t(t,n){this.c=Y(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(ct(r,r.length-8,this.c.d()),ct(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),(function(t){var n=new Dt(t.data);onmessage=at(n)}),8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],(function(t){return it(Ut(t.data[0],t.data[1]))}),2,r)}function Ut(t,n){n||(n={});var r=Y(),e=t.length;r.p(t);var i=K(t,n,gt(n),8),o=i.length;return pt(i,n),ct(i,o-8,r.d()),ct(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?vt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}Mt.prototype.c.call(this,r),!this.s.f||this.s.l||r||(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r))},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),(function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)}),9,0,(function(t){return r.onmember&&r.onmember(t)}))}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],(function(t){return it(qt(t.data[0],t.data[1]))}),3,r)}function qt(t,r){var e=vt(t);return e+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et,_e.gunzip=Zt,_e.gunzipSync=qt;var Ot=function(){function t(t,n){this.c=J(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&ct(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),(function(t){var n=new Ot(t.data);onmessage=at(n)}),10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Ht]}],(function(t){return it(Ht(t.data[0],t.data[1]))}),4,r)}function Ht(t,n){n||(n={});var r=J();r.p(t);var e=K(t,n,n.dictionary?6:2,4);return yt(e,n),ct(e,e.length-4,r.d()),e}_e.AsyncZlib=Gt,_e.zlib=Lt,_e.zlibSync=Ht;var jt=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=jt;var Nt=function(){return function(t,n){ut([$,et,function(){return[at,Mt,jt]}],this,bt.call(this,t,n),(function(t){var n=new jt(t.data);onmessage=at(n)}),11,0)}}();function Pt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,et,function(){return[Bt]}],(function(t){return it(Bt(t.data[0],ot(t.data[1])))}),5,r)}function Bt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Nt,_e.unzlib=Pt,_e.unzlibSync=Bt;var Yt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Yt;var Jt=function(){function t(t,n){Yt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=Nt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Yt.prototype.push.call(this,t,n)},t}();function Kt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Pt(t,n,r)}function Qt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Bt(t,n)}_e.AsyncDecompress=Jt,_e.decompress=Kt,_e.decompressSync=Qt;var Rt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=Q(i,s[1]),s=s[0]),s instanceof n?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Rt(s,a,e,i))}},Vt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(N,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:D(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=N}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=$t(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Vt)return Vt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Wt)return Wt.decode(t);var i=$t(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=tn,_e.strToU8=nn,_e.strFromU8=rn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var e=ht(t,n+28),i=rn(t.subarray(n+46,n+46+e),!(2048&ht(t,n+8))),o=n+46+e,s=ft(t,n+20),a=r&&4294967295==s?an(t,o):[s,ft(t,n+24),ft(t,n+42)],u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,i,o+ht(t,n+30)+ht(t,n+32),f]},an=function(t,n){for(;1!=ht(t,n);n+=4+ht(t,n+2));return[lt(t,n+12),lt(t,n+4),lt(t,n+20)]},un=function(t){var n=0;if(t)for(var r in t){var e=t[r].length;e>65535&&I(9),n+=e+4}return n},hn=function(t,n,r,e,i,o,s,a){var u=e.length,h=r.extra,f=a&&a.length,l=un(h);ct(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=i&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var c=new Date(null==r.mtime?Date.now():r.mtime),p=c.getFullYear()-1980;if((p<0||p>119)&&I(10),ct(t,n,p<<25|c.getMonth()+1<<21|c.getDate()<<16|c.getHours()<<11|c.getMinutes()<<5|c.getSeconds()>>1),n+=4,-1!=o&&(ct(t,n,r.crc),ct(t,n+4,o<0?-o-2:o),ct(t,n+8,r.size)),ct(t,n+12,u),ct(t,n+14,l),n+=16,null!=s&&(ct(t,n,f),ct(t,n+6,r.attrs),ct(t,n+10,s),n+=14),t.set(e,n),n+=u,l)for(var v in h){var d=h[v],g=d.length;ct(t,n,+v),ct(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,e,i){ct(t,n,101010256),ct(t,n+8,r),ct(t,n+10,r),ct(t,n+12,e),ct(t,n+16,i)},ln=function(){function t(t){this.filename=t,this.c=Y(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=ln;var cn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new wt(n,(function(t,n){r.ondata(null,t,n)})),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=cn;var pn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new xt(n,(function(t,n,e){r.ondata(t,n,e)})),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var e=nn(t.filename),i=e.length,o=t.comment,s=o&&nn(o),a=i!=t.filename.length||s&&o.length!=s.length,u=i+un(t.extra)+30;i>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,e,a,-1);var f=[h],l=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},c=this.d;this.d=0;var p=this.u.length,v=Q(t,{f:e,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),c){var t=r.u[p+1];t?t.r():r.d=1}c=1}}),d=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(d+=i.length,f.push(i),o){var s=new n(16);ct(s,0,134695760),ct(s,4,t.crc),ct(s,8,d),ct(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,c&&v.r(),c=1}else c&&l()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=this.u;i<o.length;i++)e+=46+(h=o[i]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(e+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,e,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i={};Rt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),l=[],c=function(){for(var t=0;t<l.length;++t)l[t]()},p=function(t,n){xn((function(){e(t,n)}))};xn((function(){p=e}));var v=function(){var t=new n(u+22),r=a,e=u-a;u=0;for(var i=0;i<h;++i){var o=f[i];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var l=30+o.f.length+un(o.extra),c=u+l;t.set(o.c,c),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+l+(o.m?o.m.length:0),u=c+s}catch(t){return p(t,null)}}fn(t,a,f.length,e,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=i[n],e=r[0],h=r[1],d=Y(),g=e.length;d.p(e);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,e){if(r)c(),p(r,null);else{var i=e.length;f[t]=Q(h,{size:g,crc:d.d(),c:e,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+i,u+=76+2*(m+z)+(x||0)+i,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(e,h))}catch(t){M(t,null)}else l.push(zt(e,h,M));else M(null,e)},g=0;g<h;++g)d(g);return c}function gn(t,r){r||(r={});var e={},i=[];Rt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],l=0==f.level?0:8,c=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);c>65535&&I(11);var y=l?kt(h,f):h,m=y.length,b=Y();b.p(h),i.push(Q(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:c!=a.length||v&&p.length!=d,o:o,compression:l})),o+=30+c+g+m,s+=76+2*(c+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<i.length;++k){var M;hn(w,(M=i[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,i.length,z,x),w}_e.Zip=vn,_e.zip=dn,_e.zipSync=gn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt((function(n,r){t.ondata(null,n,r)}))}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt((function(t,n){r.ondata(null,t,n)})):(this.i=new St((function(t,n,e){r.ondata(t,n,e)})),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=N}return t.prototype.push=function(t,r){var e=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(i)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,l=this.c,c=l&&this.d,p=function(){var t,n=ft(h,a);if(67324752==n){s=1,u=a,v.d=null,v.c=0;var r=ht(h,a+6),i=ht(h,a+8),o=2048&r,c=8&r,p=ht(h,a+26),d=ht(h,a+28);if(f>a+30+p+d){var g=[];v.k.unshift(g),s=2;var y,m=ft(h,a+18),b=ft(h,a+22),w=rn(h.subarray(a+30,a+=30+p),!o);4294967295==m?(t=c?[-2]:an(h,a),m=t[0],b=t[1]):c&&(m=-1),a+=d,v.c=m;var x={name:w,compression:i,start:function(){if(x.ondata||I(5),m){var t=e.o[i];t||x.ondata(I(14,"unknown compression type "+i,1),null,!1),(y=m<0?new t(w):new t(w,m,b)).ondata=function(t,n,r){x.ondata(t,n,r)};for(var n=0,r=g;n<r.length;n++)y.push(r[n],!1);e.k[0]==g&&e.c?e.d=y:y.push(N,!0)}else x.ondata(null,N,!0)},terminate:function(){y&&y.terminate&&y.terminate()}};m>=0&&(x.size=m,x.originalSize=b),v.onfile(x)}return"break"}if(l){if(134695760==n)return u=a+=12+(-2==l&&8),s=3,v.c=0,"break";if(33639248==n)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=N,l<0){var d=h.subarray(0,s?u-12-(-2==l&&8)-(134695760==ft(h,u-16)&&4):a);c?c.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s={},a=function(t,n){xn((function(){e(t,n)}))};xn((function(){a=e}));for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,l=ft(t,u+16),c=4294967295==l||65535==f;if(c){var p=ft(t,u-12);(c=101075792==ft(t,p))&&(f=h=ft(t,p+32),l=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var e=sn(t,l,c),u=e[0],f=e[1],p=e[2],d=e[3],g=e[4],y=on(t,e[5]);l=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else i.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var e={},i=t.length-22;101010256!=ft(t,i);--i)(!i||t.length-i>65558)&&I(13);var o=ht(t,i+8);if(!o)return{};var s=ft(t,i+16),a=4294967295==s||65535==o;if(a){var u=ft(t,i-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var l=sn(t,s,a),c=l[0],p=l[1],v=l[2],d=l[3],g=l[4],y=on(t,l[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:c})||(c?8==c?e[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+c):e[d]=D(t,y,y+p))}return e}_e.unzip=zn,_e.unzipSync=kn;return _e});</script>
+<script>/* xl.js —— 极简 xlsx 读取 + 排班解析（浏览器端，无依赖，仅用 fflate 解 zip） */
+(function (global) {
+  var XL = {};
+
+  function unescapeXml(s) {
+    return s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+            .replace(/&apos;/g, "'").replace(/&#(\d+);/g, function (m, d) { return String.fromCharCode(+d); })
+            .replace(/&amp;/g, '&');
+  }
+  function textOf(xml) {
+    var out = '', m, re = /<t[^>]*>([\s\S]*?)<\/t>/g;
+    while ((m = re.exec(xml))) out += unescapeXml(m[1]);
+    return out;
+  }
+  function attr(s, name) {
+    var m = s.match(new RegExp(name + '="([^"]*)"'));
+    return m ? unescapeXml(m[1]) : '';
+  }
+  function colIndex(letters) {
+    var n = 0;
+    for (var i = 0; i < letters.length; i++) n = n * 26 + (letters.charCodeAt(i) - 64);
+    return n - 1;
+  }
+  function utf8(bytes) {
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  /* 解析 xlsx 二进制，返回 { names, sheet(name) } */
+  XL.parse = function (bytes) {
+    var files = fflate.unzipSync(bytes);
+    var read = function (p) {
+      return files[p] ? utf8(files[p]) : null;
+    };
+
+    var ssXml = read('xl/sharedStrings.xml');
+    var shared = [];
+    if (ssXml) {
+      var re = /<si>([\s\S]*?)<\/si>/g, m;
+      while ((m = re.exec(ssXml))) shared.push(textOf(m[1]));
+    }
+
+    var wbXml = read('xl/workbook.xml') || '';
+    var relXml = read('xl/_rels/workbook.xml.rels') || '';
+    var rels = {};
+    relXml.replace(/<Relationship[^>]*>/g, function (tag) {
+      rels[attr(tag, 'Id')] = attr(tag, 'Target');
+      return tag;
+    });
+
+    var names = [], paths = {}, order = 0;
+    wbXml.replace(/<sheet[^>]*>/g, function (tag) {
+      var name = attr(tag, 'name');
+      var rid = attr(tag, 'r:id') || attr(tag, 'id');
+      var target = rels[rid];
+      if (target && target.charAt(0) !== '/') target = 'xl/' + target.replace(/^\.\//, '');
+      if (target && target.charAt(0) === '/') target = target.slice(1);
+      names.push(name);
+      paths[name] = target || ('xl/worksheets/sheet' + (++order) + '.xml');
+      return tag;
+    });
+
+    function sheet(name) {
+      var xml = read(paths[name]);
+      if (!xml) return [];
+      var rows = [], rre = /<row[^>]*\sr="(\d+)"[^>]*>([\s\S]*?)<\/row>/g, rm;
+      while ((rm = rre.exec(xml))) {
+        var r = parseInt(rm[1], 10) - 1;
+        var row = [];
+        var cre = /<c([^>]*?)(\/>|>([\s\S]*?)<\/c>)/g, cm;
+        while ((cm = cre.exec(rm[2]))) {
+          var attrs = cm[1], inner = cm[3] || '';
+          var ref = attrs.match(/r="([A-Z]+)\d+"/);
+          if (!ref) continue;
+          var c = colIndex(ref[1]);
+          var t = (attrs.match(/\bt="([^"]*)"/) || [])[1] || '';
+          var val = '';
+          if (t === 's') {
+            var vm = inner.match(/<v>([\s\S]*?)<\/v>/);
+            val = vm ? (shared[parseInt(vm[1], 10)] || '') : '';
+          } else if (t === 'inlineStr') {
+            val = textOf(inner);
+          } else if (t === 'str') {
+            var vm2 = inner.match(/<v>([\s\S]*?)<\/v>/);
+            val = vm2 ? unescapeXml(vm2[1]) : '';
+          } else {
+            var vm3 = inner.match(/<v>([\s\S]*?)<\/v>/);
+            if (vm3) {
+              var num = parseFloat(vm3[1]);
+              val = isNaN(num) ? unescapeXml(vm3[1]) : num;
+            }
+          }
+          row[c] = val;
+        }
+        rows[r] = row;
+      }
+      return rows;
+    }
+
+    return { names: names, sheet: sheet, has: function (n) { return !!paths[n]; } };
+  };
+
+  /* ---------- 把 Excel 时间/文本规整成 HH:MM ---------- */
+  function hhmm(v) {
+    if (v === undefined || v === null || v === '') return '';
+    if (typeof v === 'number') {
+      var total = Math.round(v * 86400);
+      var h = Math.floor(total / 3600) % 24, m = Math.round((total % 3600) / 60);
+      if (m === 60) { m = 0; h = (h + 1) % 24; }
+      return ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2);
+    }
+    var s = String(v).trim();
+    var m2 = s.match(/^(\d{1,2}):(\d{2})/);
+    if (m2) return ('0' + m2[1]).slice(-2) + ':' + m2[2];
+    return s;
+  }
+  function txt(v) { return v === undefined || v === null ? '' : String(v).trim(); }
+  function cell(rows, r, c) {
+    var row = rows[r - 1];
+    return row ? row[c - 1] : undefined;
+  }
+
+  /* ---------- 任务表 ---------- */
+  XL.parseTasks = function (book, stations) {
+    var tasks = {}, total = 0;
+    stations.forEach(function (st) {
+      if (!book.has(st)) return;
+      var rows = book.sheet(st);
+      var blocks = [], cur = null, person = null;
+      for (var r = 1; r <= rows.length; r++) {
+        var a = txt(cell(rows, r, 1)), b = txt(cell(rows, r, 2)), c = txt(cell(rows, r, 3));
+        if ((a === '大四班' || a === '早中班') && /^\d+\s*人$/.test(c)) {
+          cur = { ban: a, shift: b, people: [] };
+          blocks.push(cur); person = null; continue;
+        }
+        if (a === '班制' && b === '班次') continue;
+        if (!cur) continue;
+        if (c) { person = { id: c, tasks: [] }; cur.people.push(person); }
+        if (!person) continue;
+        var work = txt(cell(rows, r, 4));
+        if (!work) continue;
+        person.tasks.push({
+          w: work,
+          tr: txt(cell(rows, r, 5)),
+          dir: txt(cell(rows, r, 6)),
+          gt: hhmm(cell(rows, r, 7)),
+          gp: txt(cell(rows, r, 8)),
+          it: hhmm(cell(rows, r, 9)),
+          ip: txt(cell(rows, r, 10)),
+        });
+        total++;
+      }
+      var ORDER = ['日班', '夜班', '夜出班', '早班', '中班'];
+      blocks.sort(function (x, y) {
+        var ix = ORDER.indexOf(x.shift), iy = ORDER.indexOf(y.shift);
+        return (ix < 0 ? 9 : ix) - (iy < 0 ? 9 : iy);
+      });
+      tasks[st] = blocks;
+    });
+    return { tasks: tasks, total: total };
+  };
+
+  /* ---------- 出勤表：姓名 + 车场 ---------- */
+  XL.parseNames = function (book) {
+    var sheet = ['工作日夜班中班', '工作日日班早班', '节假日夜班中班', '节假日日班早班']
+      .filter(function (n) { return book.has(n); })[0];
+    if (!sheet) return null;
+    var rows = book.sheet(sheet), teams = {}, cur = null;
+    for (var r = 3; r <= 31; r++) {
+      var a = txt(cell(rows, r, 1));
+      if (a) cur = a;
+      var d = txt(cell(rows, r, 4));
+      if (cur && d) { (teams[cur] = teams[cur] || []).push(d); }
+    }
+    return Object.keys(teams).length ? teams : null;
+  };
+
+  XL.parseYard = function (book) {
+    var defs = { wd: ['工作日车场', [[1, 3, 11], [13, 15, 22]]], hd: ['节假日车场', [[1, 3, 10], [12, 14, 20]]] };
+    var out = {};
+    function hms(v) {
+      if (v === undefined || v === null || v === '') return '';
+      if (typeof v === 'number') {
+        var t = Math.round(v * 86400);
+        return ('0' + Math.floor(t / 3600)).slice(-2) + ':' + ('0' + Math.floor((t % 3600) / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
+      }
+      var s = String(v).trim();
+      if (/^\d{1,2}:\d{2}$/.test(s)) return ('0' + s).slice(-5) + ':00';
+      return s;
+    }
+    Object.keys(defs).forEach(function (k) {
+      var sheet = defs[k][0];
+      if (!book.has(sheet)) return;
+      var rows = book.sheet(sheet), secs = [];
+      defs[k][1].forEach(function (rg) {
+        var list = [];
+        for (var r = rg[1]; r <= rg[2]; r++) {
+          list.push({
+            st: txt(cell(rows, r, 1)), tr: txt(cell(rows, r, 2)),
+            c: hms(cell(rows, r, 3)), d: hms(cell(rows, r, 4)),
+            e: hms(cell(rows, r, 5)), f: hms(cell(rows, r, 6)),
+            note: txt(cell(rows, r, 7)), h: txt(cell(rows, r, 8)), i: txt(cell(rows, r, 9)),
+          });
+        }
+        secs.push({ title: txt(cell(rows, rg[0], 1)), rows: list });
+      });
+      out[k] = secs;
+    });
+    return Object.keys(out).length ? out : null;
+  };
+
+  global.XL = XL;
+})(window);
+</script>
 <script>
 (function(){
-  var DATA = {"tables":{"wd_day":{"title":"日班及早班列控出勤表（13车跑图演练工作日）","rows":[{"st":"金吉路","ban":"大四班","seq":1,"t":"07:45","w":"站台监护","p":"","pt":"08:00","tr":"","rot":true},{"st":"金吉路","ban":"大四班","seq":2,"t":"07:15","w":"驾驶","p":"金吉路站上行","pt":"07:25","tr":"22005","rot":true},{"st":"金吉路","ban":"大四班","seq":3,"t":"08:00","w":"驾驶","p":"金吉路站上行","pt":"08:21","tr":"22012","rot":true},{"st":"金吉路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:49","tr":"","rot":false},{"st":"申江路","ban":"大四班","seq":1,"t":"07:30","w":"驾驶","p":"申江路站下行","pt":"07:50","tr":"22006","rot":true},{"st":"申江路","ban":"大四班","seq":2,"t":"07:30","w":"站台监护","p":"","pt":"07:50","tr":"","rot":true},{"st":"申江路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:16","tr":"","rot":false},{"st":"高宝路","ban":"大四班","seq":1,"t":"07:15","w":"驾驶","p":"高宝路站上行","pt":"07:45","tr":"22007","rot":true},{"st":"高宝路","ban":"大四班","seq":2,"t":"07:15","w":"站台监护","p":"","pt":"07:45","tr":"","rot":true},{"st":"高宝路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:15","tr":"","rot":false},{"st":"凌空北路","ban":"大四班","seq":1,"t":"07:30","w":"回库","p":"凌空北路站下行","pt":"08:04","tr":"22001","rot":true},{"st":"凌空北路","ban":"大四班","seq":2,"t":"07:15","w":"驾驶","p":"凌空北路站上行","pt":"07:31","tr":"22003","rot":true},{"st":"凌空北路","ban":"大四班","seq":3,"t":"08:00","w":"驾驶","p":"凌空北路站下行","pt":"08:25","tr":"22003","rot":true},{"st":"凌空北路","ban":"早中班","seq":"早班","t":"05:54","w":"站台监护","p":"","pt":"05:54","tr":"","rot":false},{"st":"长兴岛","ban":"大四班","seq":1,"t":"07:30","w":"驾驶","p":"长兴岛站上行","pt":"07:53","tr":"22002","rot":true},{"st":"长兴岛","ban":"大四班","seq":2,"t":"07:30","w":"站台监护","p":"下行","pt":"07:53","tr":"","rot":true},{"st":"长兴岛","ban":"大四班","seq":3,"t":"07:30","w":"站台监护","p":"上行","pt":"07:53","tr":"","rot":true},{"st":"长兴岛","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"下行","pt":"06:21","tr":"","rot":false},{"st":"陈家镇","ban":"大四班","seq":1,"t":"07:15","w":"驾驶","p":"陈家镇站下行","pt":"07:40","tr":"22008","rot":true},{"st":"陈家镇","ban":"大四班","seq":2,"t":"07:15","w":"站台监护","p":"下行","pt":"07:40","tr":"","rot":true},{"st":"陈家镇","ban":"大四班","seq":3,"t":"07:15","w":"站台监护","p":"上行","pt":"07:40","tr":"","rot":true},{"st":"陈家镇","ban":"早中班","seq":"早班","t":"05:59","w":"站台监护","p":"下行","pt":"05:59","tr":"","rot":false},{"st":"东滩","ban":"大四班","seq":1,"t":"07:30","w":"驾驶","p":"东滩站下行","pt":"07:56","tr":"22013","rot":true},{"st":"东滩","ban":"大四班","seq":2,"t":"07:30","w":"站台监护","p":"","pt":"07:56","tr":"","rot":true},{"st":"东滩","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:24","tr":"","rot":false},{"st":"裕安路","ban":"大四班","seq":1,"t":"07:15","w":"驾驶","p":"裕安站下行","pt":"07:24","tr":"22011","rot":true},{"st":"裕安路","ban":"大四班","seq":2,"t":"08:00","w":"驾驶","p":"裕安站下行","pt":"08:27","tr":"22009","rot":true},{"st":"裕安路","ban":"大四班","seq":3,"t":"07:45","w":"站台监护","p":"","pt":"08:00","tr":"","rot":true},{"st":"裕安路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:55","tr":"","rot":false}]},"wd_night":{"title":"夜班及中班列控出勤表（13车跑图演练工作日）","rows":[{"st":"金吉路","ban":"大四班","seq":1,"t":"16:30","w":"驾驶","p":"金吉路站上行","pt":"16:57","tr":"22012","rot":true},{"st":"金吉路","ban":"大四班","seq":2,"t":"17:00","w":"驾驶","p":"金吉路站上行","pt":"17:26","tr":"22005","rot":true},{"st":"金吉路","ban":"大四班","seq":3,"t":"16:30","w":"站台监护","p":"","pt":"16:57","tr":"","rot":true},{"st":"金吉路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:00","tr":"","rot":false},{"st":"申江路","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"申江路站下行","pt":"16:34","tr":"22006","rot":true},{"st":"申江路","ban":"大四班","seq":2,"t":"16:15","w":"站台监护","p":"","pt":"16:34","tr":"","rot":true},{"st":"申江路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:49","tr":"","rot":false},{"st":"高宝路","ban":"大四班","seq":1,"t":"17:15","w":"驾驶","p":"高宝路站下行","pt":"17:35","tr":"22007","rot":true},{"st":"高宝路","ban":"大四班","seq":2,"t":"17:15","w":"站台监护","p":"","pt":"17:35","tr":"","rot":true},{"st":"高宝路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:27","tr":"","rot":false},{"st":"凌空北路","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"金吉路站上行","pt":"17:03","tr":"22014","rot":true},{"st":"凌空北路","ban":"大四班","seq":2,"t":"16:45","w":"驾驶","p":"凌空北路站下行","pt":"17:08","tr":"22003","rot":true},{"st":"凌空北路","ban":"大四班","seq":3,"t":"16:45","w":"站台监护","p":"","pt":"17:08","tr":"","rot":true},{"st":"凌空北路","ban":"早中班","seq":"中班","t":"13:52","w":"站台监护","p":"","pt":"13:52","tr":"","rot":false},{"st":"长兴岛","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"长兴岛站上行","pt":"16:32","tr":"22002","rot":true},{"st":"长兴岛","ban":"大四班","seq":2,"t":"16:15","w":"站台监护","p":"下行","pt":"16:32","tr":"","rot":true},{"st":"长兴岛","ban":"大四班","seq":3,"t":"16:15","w":"站台监护","p":"上行","pt":"16:32","tr":"","rot":true},{"st":"长兴岛","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"下行","pt":"14:03","tr":"","rot":false},{"st":"陈家镇","ban":"大四班","seq":1,"t":"17:15","w":"驾驶","p":"陈家镇站下行","pt":"17:41","tr":"22008","rot":true},{"st":"陈家镇","ban":"大四班","seq":2,"t":"17:15","w":"站台监护","p":"下行","pt":"17:41","tr":"","rot":true},{"st":"陈家镇","ban":"大四班","seq":3,"t":"17:15","w":"站台监护","p":"上行","pt":"17:41","tr":"","rot":true},{"st":"陈家镇","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"下行","pt":"14:34","tr":"","rot":false},{"st":"东滩","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"东滩站下行","pt":"16:36","tr":"22013","rot":true},{"st":"东滩","ban":"大四班","seq":2,"t":"16:15","w":"站台监护","p":"","pt":"16:36","tr":"","rot":true},{"st":"东滩","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:49","tr":"","rot":false},{"st":"裕安路","ban":"大四班","seq":1,"t":"16:30","w":"驾驶","p":"裕安站下行","pt":"17:12","tr":"22015","rot":true},{"st":"裕安路","ban":"大四班","seq":2,"t":"16:45","w":"驾驶","p":"裕安站下行","pt":"17:16","tr":"22009","rot":true},{"st":"裕安路","ban":"大四班","seq":3,"t":"16:45","w":"站台监护","p":"","pt":"17:00","tr":"","rot":true},{"st":"裕安路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:01","tr":"","rot":false}]},"hd_day":{"title":"日班及早班列控出勤表（13车跑图演练节假日）","rows":[{"st":"金吉路","ban":"大四班","seq":1,"t":"08:00","w":"驾驶","p":"金吉路站上行","pt":"08:21","tr":"22008","rot":true},{"st":"金吉路","ban":"大四班","seq":2,"t":"08:00","w":"驾驶","p":"金吉路站上行","pt":"08:37","tr":"22003","rot":true},{"st":"金吉路","ban":"大四班","seq":3,"t":"08:00","w":"站台监护","p":"","pt":"08:21","tr":"","rot":true},{"st":"金吉路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:43","tr":"","rot":false},{"st":"申江路","ban":"大四班","seq":1,"t":"07:30","w":"驾驶","p":"申江路站下行","pt":"07:54","tr":"22006","rot":true},{"st":"申江路","ban":"大四班","seq":2,"t":"07:30","w":"站台监护","p":"","pt":"07:54","tr":"","rot":true},{"st":"申江路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:16","tr":"","rot":false},{"st":"高宝路","ban":"大四班","seq":1,"t":"07:15","w":"驾驶","p":"高宝路站上行","pt":"07:40","tr":"22005","rot":true},{"st":"高宝路","ban":"大四班","seq":2,"t":"07:15","w":"站台监护","p":"","pt":"07:40","tr":"","rot":true},{"st":"高宝路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"07:13","tr":"","rot":false},{"st":"凌空北路","ban":"大四班","seq":1,"t":"07:45","w":"驾驶","p":"凌空北路站上行","pt":"08:01","tr":"22007","rot":true},{"st":"凌空北路","ban":"大四班","seq":2,"t":"07:45","w":"驾驶","p":"凌空北路站下行","pt":"08:03","tr":"22001","rot":true},{"st":"凌空北路","ban":"大四班","seq":3,"t":"07:45","w":"站台监护","p":"","pt":"08:00","tr":"","rot":true},{"st":"凌空北路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:24","tr":"","rot":false},{"st":"长兴岛","ban":"大四班","seq":1,"t":"07:45","w":"驾驶","p":"长兴岛站上行","pt":"08:02","tr":"22002","rot":true},{"st":"长兴岛","ban":"大四班","seq":2,"t":"07:45","w":"站台监护","p":"下行","pt":"08:00","tr":"","rot":true},{"st":"长兴岛","ban":"大四班","seq":3,"t":"07:45","w":"站台监护","p":"上行","pt":"08:02","tr":"","rot":true},{"st":"长兴岛","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"下行","pt":"06:24","tr":"","rot":false},{"st":"陈家镇","ban":"大四班","seq":1,"t":"07:45","w":"驾驶","p":"陈家镇站下行","pt":"08:00","tr":"22011","rot":true},{"st":"陈家镇","ban":"大四班","seq":2,"t":"07:45","w":"站台监护","p":"下行","pt":"08:00","tr":"","rot":true},{"st":"陈家镇","ban":"大四班","seq":3,"t":"07:45","w":"站台监护","p":"上行","pt":"08:00","tr":"","rot":true},{"st":"陈家镇","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"下行","pt":"06:00","tr":"","rot":false},{"st":"东滩","ban":"大四班","seq":1,"t":"07:45","w":"驾驶","p":"东滩站上行","pt":"08:01","tr":"22012","rot":true},{"st":"东滩","ban":"大四班","seq":2,"t":"07:45","w":"站台监护","p":"","pt":"08:01","tr":"","rot":true},{"st":"东滩","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"06:36","tr":"","rot":false},{"st":"裕安路","ban":"大四班","seq":1,"t":"07:45","w":"站台监护","p":"","pt":"08:00","tr":"","rot":true},{"st":"裕安路","ban":"大四班","seq":2,"t":"07:45","w":"车站其他任务","p":"","pt":"08:00","tr":"","rot":true},{"st":"裕安路","ban":"大四班","seq":3,"t":"08:15","w":"站台监护","p":"","pt":"08:32","tr":"","rot":true},{"st":"裕安路","ban":"早中班","seq":"早班","t":"06:00","w":"站台监护","p":"","pt":"07:12","tr":"","rot":false}]},"hd_night":{"title":"夜班及中班列控出勤表（13车跑图演练节假日）","rows":[{"st":"金吉路","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"金吉路站上行","pt":"16:37","tr":"22003","rot":true},{"st":"金吉路","ban":"大四班","seq":2,"t":"17:15","w":"驾驶","p":"金吉路站上行","pt":"17:41","tr":"22008","rot":true},{"st":"金吉路","ban":"大四班","seq":3,"t":"16:30","w":"站台监护","p":"","pt":"16:52","tr":"","rot":true},{"st":"金吉路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:46","tr":"","rot":false},{"st":"申江路","ban":"大四班","seq":1,"t":"17:00","w":"驾驶","p":"申江路站下行","pt":"17:14","tr":"22006","rot":true},{"st":"申江路","ban":"大四班","seq":2,"t":"17:00","w":"站台监护","p":"","pt":"17:14","tr":"","rot":true},{"st":"申江路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:19","tr":"","rot":false},{"st":"高宝路","ban":"大四班","seq":1,"t":"16:30","w":"驾驶","p":"高宝路站下行","pt":"16:48","tr":"22005","rot":true},{"st":"高宝路","ban":"大四班","seq":2,"t":"16:30","w":"站台监护","p":"","pt":"16:48","tr":"","rot":true},{"st":"高宝路","ban":"早中班","seq":"中班","t":"13:53","w":"站台监护","p":"","pt":"13:53","tr":"","rot":false},{"st":"凌空北路","ban":"大四班","seq":1,"t":"16:30","w":"驾驶","p":"凌空北路站下行","pt":"16:59","tr":"22007","rot":true},{"st":"凌空北路","ban":"大四班","seq":2,"t":"17:00","w":"驾驶","p":"凌空北路站下行","pt":"17:23","tr":"22001","rot":true},{"st":"凌空北路","ban":"大四班","seq":3,"t":"16:30","w":"站台监护","p":"","pt":"16:59","tr":"","rot":true},{"st":"凌空北路","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:04","tr":"","rot":false},{"st":"长兴岛","ban":"大四班","seq":1,"t":"16:15","w":"驾驶","p":"长兴岛站下行","pt":"16:42","tr":"22002","rot":true},{"st":"长兴岛","ban":"大四班","seq":2,"t":"16:45","w":"站台监护","p":"下行","pt":"17:00","tr":"","rot":true},{"st":"长兴岛","ban":"大四班","seq":3,"t":"16:45","w":"站台监护","p":"上行","pt":"17:00","tr":"","rot":true},{"st":"长兴岛","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"下行","pt":"14:02","tr":"","rot":false},{"st":"陈家镇","ban":"大四班","seq":1,"t":"16:45","w":"驾驶","p":"陈家镇站上行","pt":"17:00","tr":"22011","rot":true},{"st":"陈家镇","ban":"大四班","seq":2,"t":"17:00","w":"驾驶","p":"陈家镇站下行","pt":"17:20","tr":"22011","rot":true},{"st":"陈家镇","ban":"大四班","seq":3,"t":"16:45","w":"站台监护","p":"上行","pt":"17:00","tr":"","rot":true},{"st":"陈家镇","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"下行","pt":"14:25","tr":"","rot":false},{"st":"东滩","ban":"大四班","seq":1,"t":"17:00","w":"驾驶","p":"东滩站上行","pt":"17:21","tr":"22012","rot":true},{"st":"东滩","ban":"大四班","seq":2,"t":"17:00","w":"站台监护","p":"","pt":"17:21","tr":"","rot":true},{"st":"东滩","ban":"早中班","seq":"中班","t":"14:00","w":"站台监护","p":"","pt":"14:36","tr":"","rot":false},{"st":"裕安路","ban":"大四班","seq":1,"t":"16:30","w":"站台监护","p":"","pt":"16:47","tr":"","rot":true},{"st":"裕安路","ban":"大四班","seq":2,"t":"16:45","w":"车站其他任务","p":"","pt":"17:00","tr":"","rot":true},{"st":"裕安路","ban":"大四班","seq":3,"t":"16:30","w":"驾驶","p":"裕安站下行","pt":"16:47","tr":"22010","rot":true},{"st":"裕安路","ban":"早中班","seq":"中班","t":"13:52","w":"站台监护","p":"","pt":"13:52","tr":"","rot":false}]}},"teams":{"金吉路":["潘伟强","张玮烨","张伟康"],"申江路":["周易","张逸辰"],"高宝路":["沈辉","刘安邦"],"凌空北路":["王沈豪","吴文哲","万俊杰"],"长兴岛":["潘忆帆","沈晨俊","王博元"],"陈家镇":["张彦铭","陈哲荣","李硕文"],"东滩":["陈思阳","顾正轩"],"裕安路":["李天豪","龚佳伟","沙义杰"]},"yard":{"wd":[{"title":"东靖路车场（13车跑图演练）工作日出库表","rows":[{"st":"凌空北路站","tr":"22003","c":"05:30:07","d":"05:25:07","e":"04:55:07","f":"04:25:07","note":"巡道（凌-金）\n首班车（金-裕）","h":"22014","i":"22012"},{"st":"金吉路站","tr":"22004","c":"05:41:46","d":"05:36:46","e":"05:06:46","f":"04:36:46","note":"备车无人值乘出库","h":"","i":""},{"st":"金吉路站","tr":"22005","c":"05:49:46","d":"05:44:46","e":"05:14:46","f":"04:44:46","note":"","h":"22012","i":"22008"},{"st":"高宝路站","tr":"22007","c":"06:08:17","d":"06:03:17","e":"05:33:17","f":"05:03:17","note":"","h":"22007","i":"金吉轮乘"},{"st":"裕安路站","tr":"22009","c":"06:14:39","d":"06:09:39","e":"04:55:07","f":"04:25:07","note":"库内热备","h":"22015","i":"22006"},{"st":"长兴岛站","tr":"22010","c":"06:20:32","d":"06:15:32","e":"05:45:32","f":"05:15:32","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"22014","c":"16:49:39","d":"16:44:39","e":"16:14:39","f":"","note":"晚高峰出库","h":"","i":""},{"st":"长兴岛站","tr":"22016","c":"21:40:42","d":"21:35:42","e":"21:05:42","f":"","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"","c":"","d":"","e":"","f":"","note":"工22003/双22007\n无人值守回库","h":"","i":""}]},{"title":"陈家镇车场（13车跑图演练）工作日出库表","rows":[{"st":"长兴岛站","tr":"22002","c":"05:15:32","d":"05:10:32","e":"04:40:32","f":"04:10:32","note":"巡道（裕-凌）","h":"22002","i":"22002"},{"st":"申江路站","tr":"22006","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"首班车（裕-金）","h":"22006","i":"22001"},{"st":"陈家镇站","tr":"22008","c":"06:09:07","d":"06:04:07","e":"05:34:07","f":"05:04:07","note":"","h":"22008","i":"22011"},{"st":"金吉路站","tr":"22012","c":"06:26:10","d":"06:21:10","e":"05:51:10","f":"05:21:10","note":"","h":"22005","i":"22003"},{"st":"东滩站","tr":"22013","c":"06:33:10","d":"06:28:10","e":"04:40:32","f":"04:10:32","note":"库内热备","h":"22013","i":"22005"},{"st":"裕安路站","tr":"22015","c":"17:09:15","d":"17:04:15","e":"16:34:15","f":"","note":"晚高峰出库","h":"","i":""},{"st":"凌空北路站","tr":"22017","c":"21:54:35","d":"21:49:35","e":"21:19:35","f":"","note":"末班车无人值乘出库","h":"","i":""},{"st":"裕安路站","tr":"22011","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"跟车出库至长兴岛\n值乘过夜车","h":"22009","i":"22010"}]}],"hd":[{"title":"东靖路车场（13车跑图演练）节假日出库表","rows":[{"st":"金吉路站","tr":"22003","c":"05:30:07","d":"05:25:07","e":"04:55:07","f":"04:25:07","note":"巡道（凌-金）\n首班车（金-裕）","h":"22012","i":"22008"},{"st":"金吉路站","tr":"22004","c":"05:41:46","d":"05:36:46","e":"05:06:46","f":"04:36:46","note":"备车无人值乘出库","h":"","i":""},{"st":"高宝路站","tr":"22005","c":"05:49:46","d":"05:44:46","e":"05:14:46","f":"04:44:46","note":"","h":"22007","i":"金吉轮乘"},{"st":"凌空北路站","tr":"22007","c":"06:11:29","d":"06:06:29","e":"04:55:07","f":"04:25:07","note":"库内热备","h":"22014","i":"22012"},{"st":"长兴岛站","tr":"22009","c":"06:22:09","d":"06:17:09","e":"05:47:09","f":"05:17:09","note":"备车无人值乘出库","h":"","i":""},{"st":"长兴岛站","tr":"22014","c":"22:38:42","d":"22:33:42","e":"22:03:42","f":"","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"","c":"","d":"","e":"","f":"","note":"工22003/双22007\n无人值守回库","h":"","i":""},{"st":"裕安路站","tr":"","c":"","d":"","e":"","f":"","note":"裕安2回裕安待命","h":"22015","i":"22006"}]},{"title":"陈家镇车场（13车跑图演练）节假日出库表","rows":[{"st":"长兴岛站","tr":"22002","c":"05:17:13","d":"05:12:13","e":"04:42:13","f":"04:12:13","note":"巡道（裕-凌）","h":"22002","i":"22002"},{"st":"申江路站","tr":"22006","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"首班车（裕-金）","h":"22006","i":"22001"},{"st":"金吉路站","tr":"22008","c":"06:17:57","d":"06:12:57","e":"05:42:57","f":"05:12:57","note":"","h":"22005","i":"22003"},{"st":"陈家镇站","tr":"22011","c":"06:27:51","d":"06:22:51","e":"05:52:51","f":"05:22:51","note":"","h":"22008","i":"22011"},{"st":"东滩站","tr":"22012","c":"06:44:54","d":"06:39:54","e":"04:42:13","f":"04:12:13","note":"库内热备","h":"22013","i":"22005"},{"st":"凌空北路站","tr":"22013","c":"21:54:35","d":"21:49:35","e":"21:19:35","f":"","note":"末班车无人值乘出库","h":"","i":""},{"st":"裕安路站","tr":"22010","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"跟车出库至长兴岛\n值乘过夜车","h":"22009","i":"22010"}]}]}};
+  var BUILTIN = {"stations":["金吉路","申江路","高宝路","凌空北路","长兴岛","陈家镇","东滩","裕安"],"teams":{"金吉路":["潘伟强","张玮烨","张伟康"],"申江路":["周易","张逸辰"],"高宝路":["沈辉","刘安邦"],"凌空北路":["王沈豪","吴文哲","万俊杰"],"长兴岛":["潘忆帆","沈晨俊","王博元"],"陈家镇":["张彦铭","陈哲荣","李硕文"],"东滩":["陈思阳","顾正轩"],"裕安路":["李天豪","龚佳伟","沙义杰"]},"tasks":{"金吉路":[{"ban":"大四班","shift":"日班","people":[{"id":"金吉路_日班_1","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"08:00","gp":"","it":"08:27","ip":""},{"w":"休息","tr":"","dir":"","gt":"08:27","gp":"","it":"08:42","ip":""},{"w":"驾驶","tr":"22005","dir":"上行","gt":"08:42","gp":"金吉路站","it":"09:59","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"09:59","gp":"","it":"10:14","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:14","gp":"","it":"10:42","ip":""},{"w":"休息","tr":"","dir":"","gt":"10:42","gp":"","it":"10:57","ip":""},{"w":"驾驶","tr":"22012","dir":"上行","gt":"10:57","gp":"金吉路站","it":"12:27","ip":"金吉路站"},{"w":"吃饭","tr":"","dir":"","gt":"12:27","gp":"","it":"12:57","ip":""},{"w":"驾驶","tr":"22005","dir":"上行","gt":"12:57","gp":"金吉路站","it":"14:27","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"14:27","gp":"","it":"14:42","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"14:42","gp":"","it":"15:12","ip":""},{"w":"休息","tr":"","dir":"","gt":"15:12","gp":"","it":"15:27","ip":""},{"w":"驾驶","tr":"22012","dir":"上行","gt":"15:27","gp":"金吉路站","it":"16:57","ip":"金吉路站"}]},{"id":"金吉路_日班_2","tasks":[{"w":"驾驶","tr":"22005","dir":"上行","gt":"07:25","gp":"金吉路站","it":"08:42","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"08:42","gp":"","it":"08:57","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:57","gp":"","it":"09:23","ip":""},{"w":"休息","tr":"","dir":"","gt":"09:23","gp":"","it":"09:38","ip":""},{"w":"驾驶","tr":"22012","dir":"上行","gt":"09:38","gp":"金吉路站","it":"10:57","ip":"金吉路站"},{"w":"吃饭","tr":"","dir":"","gt":"10:57","gp":"","it":"11:27","ip":""},{"w":"驾驶","tr":"22005","dir":"上行","gt":"11:27","gp":"金吉路站","it":"12:57","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"12:57","gp":"","it":"13:12","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"13:12","gp":"","it":"13:42","ip":""},{"w":"休息","tr":"","dir":"","gt":"13:42","gp":"","it":"13:57","ip":""},{"w":"驾驶","tr":"22012","dir":"上行","gt":"13:57","gp":"金吉路站","it":"15:27","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"15:27","gp":"","it":"15:57","ip":""},{"w":"驾驶","tr":"22005","dir":"上行","gt":"15:57","gp":"金吉路站","it":"17:26","ip":"金吉路站"}]},{"id":"金吉路_日班_3","tasks":[{"w":"驾驶","tr":"22012","dir":"上行","gt":"08:21","gp":"金吉路站","it":"09:38","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"09:38","gp":"","it":"09:59","ip":""},{"w":"驾驶","tr":"22005","dir":"上行","gt":"09:59","gp":"金吉路站","it":"11:27","ip":"金吉路站"},{"w":"吃饭","tr":"","dir":"","gt":"11:27","gp":"","it":"11:57","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"11:57","gp":"","it":"12:12","ip":""},{"w":"休息","tr":"","dir":"","gt":"12:12","gp":"","it":"12:27","ip":""},{"w":"驾驶","tr":"22012","dir":"上行","gt":"12:27","gp":"金吉路站","it":"13:57","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"13:57","gp":"","it":"14:27","ip":""},{"w":"驾驶","tr":"22005","dir":"上行","gt":"14:27","gp":"金吉路站","it":"15:57","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"15:57","gp":"","it":"16:12","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"16:12","gp":"","it":"16:57","ip":""}]}]},{"ban":"大四班","shift":"夜班","people":[{"id":"金吉路_夜班_1","tasks":[{"w":"驾驶","tr":"22012","dir":"上行","gt":"16:57","gp":"金吉路站","it":"18:15","ip":"金吉路站"},{"w":"吃饭","tr":"","dir":"","gt":"18:15","gp":"","it":"18:43","ip":""},{"w":"驾驶","tr":"22005","dir":"上行","gt":"18:43","gp":"金吉路站","it":"20:00","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"20:00","gp":"","it":"20:15","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:15","gp":"","it":"20:36","ip":""},{"w":"休息","tr":"","dir":"","gt":"20:36","gp":"","it":"20:51","ip":""},{"w":"回库","tr":"22012","dir":"上行","gt":"20:51","gp":"金吉路站","it":"21:07","ip":"东靖路出场线"}]},{"id":"金吉路_夜班_2","tasks":[{"w":"驾驶","tr":"22005","dir":"上行","gt":"17:26","gp":"金吉路站","it":"18:43","ip":"金吉路站"},{"w":"站台监护","tr":"","dir":"","gt":"18:43","gp":"","it":"19:02","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"19:02","gp":"","it":"19:32","ip":""},{"w":"驾驶","tr":"22012","dir":"上行","gt":"19:32","gp":"金吉路站","it":"20:51","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"20:51","gp":"","it":"21:22","ip":""},{"w":"回库","tr":"22005","dir":"上行","gt":"21:22","gp":"金吉路站","it":"22:11","ip":"陈家镇入场线"}]},{"id":"金吉路_夜班_3","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"16:57","gp":"","it":"18:00","ip":""},{"w":"休息","tr":"","dir":"","gt":"18:00","gp":"","it":"18:15","ip":""},{"w":"驾驶","tr":"22012","dir":"上行","gt":"18:15","gp":"金吉路站","it":"19:32","ip":"金吉路站"},{"w":"吃饭","tr":"","dir":"","gt":"19:32","gp":"","it":"20:00","ip":""},{"w":"驾驶","tr":"22005","dir":"上行","gt":"20:00","gp":"金吉路站","it":"21:22","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"21:22","gp":"","it":"21:37","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"21:37","gp":"","it":"22:21","ip":""}]}]},{"ban":"大四班","shift":"夜出班","people":[{"id":"金吉路_夜出班_1","tasks":[{"w":"出库","tr":"22005","dir":"上行","gt":"05:50","gp":"东靖路入场线","it":"06:03","ip":"金吉路站"},{"w":"驾驶","tr":"22005","dir":"上行","gt":"06:03","gp":"金吉路站","it":"07:25","ip":"金吉路站"}]},{"id":"金吉路_夜出班_2","tasks":[{"w":"出库","tr":"22012","dir":"上行","gt":"06:26","gp":"陈家镇出场线","it":"07:04","ip":"金吉路站"},{"w":"休息","tr":"","dir":"","gt":"07:04","gp":"","it":"07:19","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"07:19","gp":"","it":"08:00","ip":""}]},{"id":"金吉路_夜出班_3","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"05:40","gp":"","it":"06:49","ip":""},{"w":"休息","tr":"","dir":"","gt":"06:49","gp":"","it":"07:04","ip":""},{"w":"驾驶","tr":"22012","dir":"上行","gt":"07:04","gp":"金吉路站","it":"08:21","ip":"金吉路站"}]}]},{"ban":"早中班","shift":"早班","people":[{"id":"金吉路_早班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"06:00","gp":"","it":"06:49","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"06:49","gp":"","it":"07:19","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"07:19","gp":"","it":"08:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:27","gp":"","it":"08:57","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"08:57","gp":"","it":"09:23","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"09:23","gp":"","it":"10:14","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"10:14","gp":"","it":"10:42","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:42","gp":"","it":"11:57","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"11:57","gp":"","it":"12:12","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"12:12","gp":"","it":"13:12","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"13:12","gp":"","it":"13:42","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"13:42","gp":"","it":"14:00","ip":""}]}]},{"ban":"早中班","shift":"中班","people":[{"id":"金吉路_中班_1","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"14:00","gp":"","it":"14:42","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"14:42","gp":"","it":"15:12","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"15:12","gp":"","it":"16:12","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"16:12","gp":"","it":"17:30","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:30","gp":"","it":"18:00","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"18:00","gp":"","it":"18:43","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"18:43","gp":"","it":"19:02","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:02","gp":"","it":"20:15","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"20:15","gp":"","it":"20:36","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:36","gp":"","it":"21:37","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"21:37","gp":"","it":"22:00","ip":""}]}]}],"申江路":[{"ban":"大四班","shift":"日班","people":[{"id":"申江路_日班_1","tasks":[{"w":"驾驶","tr":"22006","dir":"下行","gt":"07:50","gp":"申江路站","it":"09:07","ip":"申江路站"},{"w":"休息","tr":"","dir":"","gt":"09:07","gp":"","it":"09:22","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"09:22","gp":"","it":"10:04","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"10:04","gp":"","it":"10:34","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"10:34","gp":"申江路站","it":"12:04","ip":"申江路站"},{"w":"休息","tr":"","dir":"","gt":"12:04","gp":"","it":"12:19","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"12:19","gp":"","it":"13:19","ip":""},{"w":"休息","tr":"","dir":"","gt":"13:19","gp":"","it":"13:34","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"13:34","gp":"申江路站","it":"15:04","ip":"申江路站"},{"w":"休息","tr":"","dir":"","gt":"15:04","gp":"","it":"15:19","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"15:19","gp":"","it":"16:34","ip":""}]},{"id":"申江路_日班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"07:50","gp":"","it":"08:52","ip":""},{"w":"休息","tr":"","dir":"","gt":"08:52","gp":"","it":"09:07","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"09:07","gp":"申江路站","it":"10:34","ip":"申江路站"},{"w":"吃饭","tr":"","dir":"","gt":"10:34","gp":"","it":"11:04","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"11:04","gp":"","it":"11:49","ip":""},{"w":"休息","tr":"","dir":"","gt":"11:49","gp":"","it":"12:04","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"12:04","gp":"申江路站","it":"13:34","ip":"申江路站"},{"w":"休息","tr":"","dir":"","gt":"13:34","gp":"","it":"13:49","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"13:49","gp":"","it":"14:49","ip":""},{"w":"休息","tr":"","dir":"","gt":"14:49","gp":"","it":"15:04","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"15:04","gp":"申江路站","it":"16:34","ip":"申江路站"}]}]},{"ban":"大四班","shift":"夜班","people":[{"id":"申江路_夜班_1","tasks":[{"w":"驾驶","tr":"22006","dir":"下行","gt":"16:34","gp":"申江路站","it":"17:58","ip":"申江路站"},{"w":"吃饭","tr":"","dir":"","gt":"17:58","gp":"","it":"18:28","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"18:28","gp":"","it":"19:00","ip":""},{"w":"休息","tr":"","dir":"","gt":"19:00","gp":"","it":"19:15","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"19:15","gp":"申江路站","it":"20:34","ip":"申江路站"},{"w":"休息","tr":"","dir":"","gt":"20:34","gp":"","it":"20:49","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:49","gp":"","it":"21:41","ip":""},{"w":"休息","tr":"","dir":"","gt":"21:41","gp":"","it":"21:56","ip":""},{"w":"回库","tr":"22006","dir":"下行","gt":"21:56","gp":"申江路站","it":"22:44","ip":"陈家镇入场线"}]},{"id":"申江路_夜班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"16:34","gp":"","it":"17:28","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:28","gp":"","it":"17:58","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"17:58","gp":"申江路站","it":"19:15","ip":"申江路站"},{"w":"休息","tr":"","dir":"","gt":"19:15","gp":"","it":"19:30","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:30","gp":"","it":"20:19","ip":""},{"w":"休息","tr":"","dir":"","gt":"20:19","gp":"","it":"20:34","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"20:34","gp":"申江路站","it":"21:56","ip":"申江路站"},{"w":"休息","tr":"","dir":"","gt":"21:56","gp":"","it":"22:11","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"22:11","gp":"","it":"22:54","ip":""}]}]},{"ban":"大四班","shift":"夜出班","people":[{"id":"申江路_夜出班_1","tasks":[{"w":"出库","tr":"22006","dir":"下行","gt":"05:56","gp":"陈家镇出场线","it":"06:31","ip":"申江路站"},{"w":"休息","tr":"","dir":"","gt":"06:31","gp":"","it":"06:46","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"06:46","gp":"","it":"07:50","ip":""}]},{"id":"申江路_夜出班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"05:46","gp":"","it":"06:16","ip":""},{"w":"休息","tr":"","dir":"","gt":"06:16","gp":"","it":"06:31","ip":""},{"w":"驾驶","tr":"22006","dir":"下行","gt":"06:31","gp":"申江路站","it":"07:50","ip":"申江路站"}]}]},{"ban":"早中班","shift":"早班","people":[{"id":"申江路_早班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"05:59","gp":"","it":"06:16","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"06:16","gp":"","it":"06:46","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"06:46","gp":"","it":"08:52","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:52","gp":"","it":"09:22","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"09:22","gp":"","it":"10:04","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:04","gp":"","it":"11:04","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"11:04","gp":"","it":"11:34","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"11:34","gp":"","it":"11:49","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"11:49","gp":"","it":"12:19","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"12:19","gp":"","it":"13:19","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"13:19","gp":"","it":"13:49","ip":""}]}]},{"ban":"早中班","shift":"中班","people":[{"id":"申江路_中班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"14:00","gp":"","it":"14:49","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"14:49","gp":"","it":"15:19","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"15:19","gp":"","it":"17:28","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"17:28","gp":"","it":"18:28","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"18:28","gp":"","it":"19:00","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:00","gp":"","it":"19:30","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"19:30","gp":"","it":"20:19","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:19","gp":"","it":"20:49","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"20:49","gp":"","it":"21:41","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"21:41","gp":"","it":"22:11","ip":""}]}]}],"高宝路":[{"ban":"大四班","shift":"日班","people":[{"id":"高宝路_日班_1","tasks":[{"w":"驾驶","tr":"22007","dir":"上行","gt":"07:45","gp":"高宝路站","it":"08:51","ip":"高宝路站"},{"w":"休息","tr":"","dir":"","gt":"08:51","gp":"","it":"09:06","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"09:06","gp":"","it":"09:57","ip":""},{"w":"休息","tr":"","dir":"","gt":"09:57","gp":"","it":"10:12","ip":""},{"w":"驾驶","tr":"22007","dir":"下行","gt":"10:12","gp":"高宝路站","it":"11:42","ip":"高宝路站"},{"w":"吃饭","tr":"","dir":"","gt":"11:42","gp":"","it":"12:12","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"12:12","gp":"","it":"12:57","ip":""},{"w":"休息","tr":"","dir":"","gt":"12:57","gp":"","it":"13:12","ip":""},{"w":"驾驶","tr":"22007","dir":"下行","gt":"13:12","gp":"高宝路站","it":"14:42","ip":"高宝路站"},{"w":"休息","tr":"","dir":"","gt":"14:42","gp":"","it":"14:57","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"14:57","gp":"","it":"15:57","ip":""},{"w":"休息","tr":"","dir":"","gt":"15:57","gp":"","it":"16:12","ip":""},{"w":"驾驶","tr":"22007","dir":"下行","gt":"16:12","gp":"高宝路站","it":"17:35","ip":"高宝路站"}]},{"id":"高宝路_日班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"07:45","gp":"","it":"08:36","ip":""},{"w":"休息","tr":"","dir":"","gt":"08:36","gp":"","it":"08:51","ip":""},{"w":"驾驶","tr":"22007","dir":"下行","gt":"08:51","gp":"高宝路站","it":"10:12","ip":"高宝路站"},{"w":"休息","tr":"","dir":"","gt":"10:12","gp":"","it":"10:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:27","gp":"","it":"11:12","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"11:12","gp":"","it":"11:42","ip":""},{"w":"驾驶","tr":"22007","dir":"下行","gt":"11:42","gp":"高宝路站","it":"13:12","ip":"高宝路站"},{"w":"休息","tr":"","dir":"","gt":"13:12","gp":"","it":"13:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"13:27","gp":"","it":"14:27","ip":""},{"w":"休息","tr":"","dir":"","gt":"14:27","gp":"","it":"14:42","ip":""},{"w":"驾驶","tr":"22007","dir":"下行","gt":"14:42","gp":"高宝路站","it":"16:12","ip":"高宝路站"},{"w":"休息","tr":"","dir":"","gt":"16:12","gp":"","it":"16:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"16:27","gp":"","it":"17:00","ip":""}]}]},{"ban":"大四班","shift":"夜班","people":[{"id":"高宝路_夜班_1","tasks":[{"w":"驾驶","tr":"22007","dir":"下行","gt":"17:35","gp":"高宝路站","it":"18:52","ip":"高宝路站"},{"w":"吃饭","tr":"","dir":"","gt":"18:52","gp":"","it":"19:22","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:22","gp":"","it":"19:54","ip":""},{"w":"休息","tr":"","dir":"","gt":"19:54","gp":"","it":"20:09","ip":""},{"w":"回库","tr":"22007","dir":"下行","gt":"20:09","gp":"高宝路站","it":"21:57","ip":"东靖路出场线"}]},{"id":"高宝路_夜班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"17:35","gp":"","it":"18:22","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"18:22","gp":"","it":"18:52","ip":""},{"w":"驾驶","tr":"22007","dir":"下行","gt":"18:52","gp":"高宝路站","it":"20:09","ip":"高宝路站"},{"w":"休息","tr":"","dir":"","gt":"20:09","gp":"","it":"20:24","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:24","gp":"","it":"22:07","ip":""}]}]},{"ban":"大四班","shift":"夜出班","people":[{"id":"高宝路_夜出班_1","tasks":[{"w":"出库","tr":"22007","dir":"下行","gt":"06:08","gp":"东靖路入场线","it":"06:30","ip":"高宝路站"},{"w":"休息","tr":"","dir":"","gt":"06:30","gp":"","it":"06:45","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"06:45","gp":"","it":"07:45","ip":""}]},{"id":"高宝路_夜出班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"05:58","gp":"","it":"06:15","ip":""},{"w":"休息","tr":"","dir":"","gt":"06:15","gp":"","it":"06:30","ip":""},{"w":"驾驶","tr":"22007","dir":"上行","gt":"06:30","gp":"高宝路站","it":"07:45","ip":"高宝路站"}]}]},{"ban":"早中班","shift":"早班","people":[{"id":"高宝路_早班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"06:00","gp":"","it":"06:15","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"06:15","gp":"","it":"06:45","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"06:45","gp":"","it":"08:36","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:36","gp":"","it":"09:06","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"09:06","gp":"","it":"09:57","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"09:57","gp":"","it":"10:27","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"10:27","gp":"","it":"10:42","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"10:42","gp":"","it":"11:12","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"11:12","gp":"","it":"12:12","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"12:12","gp":"","it":"12:57","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"12:57","gp":"","it":"13:27","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"13:27","gp":"","it":"14:00","ip":""}]}]},{"ban":"早中班","shift":"中班","people":[{"id":"高宝路_中班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"14:00","gp":"","it":"14:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"14:27","gp":"","it":"14:57","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"14:57","gp":"","it":"15:57","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"15:57","gp":"","it":"16:27","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"16:27","gp":"","it":"17:00","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"17:00","gp":"","it":"17:35","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"17:35","gp":"","it":"17:52","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:52","gp":"","it":"18:22","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"18:22","gp":"","it":"19:22","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"19:22","gp":"","it":"19:54","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:54","gp":"","it":"20:24","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"20:24","gp":"","it":"22:00","ip":""}]}]}],"凌空北路":[{"ban":"大四班","shift":"日班","people":[{"id":"凌空北路_日班_1","tasks":[{"w":"驾驶","tr":"22001","dir":"下行","gt":"08:04","gp":"凌空北路站","it":"09:32","ip":"金吉路站"},{"w":"无人回库","tr":"22001","dir":"上行","gt":"09:32","gp":"金吉路站","it":"09:47","ip":"东靖路出场线"},{"w":"车站其他任务","tr":"","dir":"","gt":"09:47","gp":"","it":"17:00","ip":""}]},{"id":"凌空北路_日班_2","tasks":[{"w":"驾驶","tr":"22003","dir":"上行","gt":"07:31","gp":"凌空北路站","it":"08:25","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"08:25","gp":"","it":"08:40","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:40","gp":"","it":"09:27","ip":""},{"w":"休息","tr":"","dir":"","gt":"09:27","gp":"","it":"09:42","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"09:42","gp":"凌空北路站","it":"11:07","ip":"凌空北路站"},{"w":"吃饭","tr":"","dir":"","gt":"11:07","gp":"","it":"11:37","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"11:37","gp":"","it":"12:22","ip":""},{"w":"休息","tr":"","dir":"","gt":"12:22","gp":"","it":"12:37","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"12:37","gp":"凌空北路站","it":"14:07","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"14:07","gp":"","it":"14:22","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"14:22","gp":"","it":"15:22","ip":""},{"w":"休息","tr":"","dir":"","gt":"15:22","gp":"","it":"15:37","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"15:37","gp":"凌空北路站","it":"17:08","ip":"凌空北路站"}]},{"id":"凌空北路_日班_3","tasks":[{"w":"驾驶","tr":"22003","dir":"下行","gt":"08:25","gp":"凌空北路站","it":"09:42","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"09:42","gp":"","it":"09:57","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"09:57","gp":"","it":"10:37","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"10:37","gp":"","it":"11:07","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"11:07","gp":"凌空北路站","it":"12:37","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"12:37","gp":"","it":"12:52","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"12:52","gp":"","it":"13:52","ip":""},{"w":"休息","tr":"","dir":"","gt":"13:52","gp":"","it":"14:07","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"14:07","gp":"凌空北路站","it":"15:37","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"15:37","gp":"","it":"15:52","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"15:52","gp":"","it":"17:08","ip":""}]}]},{"ban":"大四班","shift":"夜班","people":[{"id":"凌空北路_夜班_1","tasks":[{"w":"无人出库","tr":"22014","dir":"下行","gt":"16:50","gp":"东靖路入场线","it":"17:03","ip":"金吉路站"},{"w":"驾驶","tr":"22014","dir":"上行","gt":"17:03","gp":"金吉路站","it":"18:12","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"18:12","gp":"","it":"18:26","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"18:26","gp":"凌空北路站","it":"19:43","ip":"凌空北路站"},{"w":"吃饭","tr":"","dir":"","gt":"19:43","gp":"","it":"20:13","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:13","gp":"","it":"20:31","ip":""},{"w":"休息","tr":"","dir":"","gt":"20:31","gp":"","it":"20:46","ip":""},{"w":"驾驶","tr":"22014","dir":"下行","gt":"20:46","gp":"凌空北路站","it":"21:09","ip":"凌空北路站"},{"w":"驾驶","tr":"22014","dir":"上行","gt":"21:09","gp":"凌空北路站","it":"22:08","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"22:08","gp":"","it":"22:23","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"22:23","gp":"","it":"22:44","ip":""}]},{"id":"凌空北路_夜班_2","tasks":[{"w":"驾驶","tr":"22003","dir":"下行","gt":"17:08","gp":"凌空北路站","it":"18:26","ip":"凌空北路站"},{"w":"吃饭","tr":"","dir":"","gt":"18:26","gp":"","it":"18:56","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"18:56","gp":"","it":"19:14","ip":""},{"w":"休息","tr":"","dir":"","gt":"19:14","gp":"","it":"19:29","ip":""},{"w":"驾驶","tr":"22014","dir":"下行","gt":"19:29","gp":"凌空北路站","it":"20:46","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"20:46","gp":"","it":"21:03","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"21:03","gp":"凌空北路站","it":"21:56","ip":"裕安站"},{"w":"驾驶","tr":"22017","dir":"下行","gt":"21:58","gp":"裕安站","it":"22:32","ip":"金吉路站"},{"w":"休息","tr":"金吉过夜车","dir":"下行","gt":"","gp":"","it":"","ip":""}]},{"id":"凌空北路_夜班_3","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"17:08","gp":"","it":"17:42","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:42","gp":"","it":"18:12","ip":""},{"w":"驾驶","tr":"22014","dir":"下行","gt":"18:12","gp":"凌空北路站","it":"19:29","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"19:29","gp":"","it":"19:43","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"19:43","gp":"凌空北路站","it":"21:03","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"21:03","gp":"","it":"21:18","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"21:18","gp":"","it":"21:53","ip":""},{"w":"休息","tr":"","dir":"","gt":"21:53","gp":"","it":"22:08","ip":""},{"w":"驾驶","tr":"22014","dir":"下行","gt":"22:08","gp":"凌空北路站","it":"22:29","ip":"凌空北路站"},{"w":"回库","tr":"22014","dir":"上行","gt":"22:29","gp":"凌空北路站","it":"22:34","ip":"东靖路出场线"}]}]},{"ban":"大四班","shift":"夜出班","people":[{"id":"凌空北路_夜出班_1","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"05:00","gp":"","it":"05:54","ip":""},{"w":"休息","tr":"","dir":"","gt":"05:54","gp":"","it":"06:09","ip":""},{"w":"驾驶","tr":"22003","dir":"上行","gt":"06:09","gp":"凌空北路站","it":"07:08","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"07:08","gp":"","it":"07:23","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"07:23","gp":"","it":"08:00","ip":""}]},{"id":"凌空北路_夜出班_2","tasks":[{"w":"巡道","tr":"22001","dir":"上行","gt":"05:10","gp":"金吉路站","it":"06:47","ip":"凌空北路站"},{"w":"休息","tr":"","dir":"","gt":"06:47","gp":"","it":"07:08","ip":""},{"w":"驾驶","tr":"22003","dir":"下行","gt":"07:08","gp":"凌空北路站","it":"07:31","ip":"凌空北路站"}]},{"id":"凌空北路_夜出班_3","tasks":[{"w":"巡道","tr":"22003","dir":"下行","gt":"05:30","gp":"东靖路入场线","it":"05:33","ip":"凌空北路站"},{"w":"驾驶","tr":"22003","dir":"下行","gt":"05:33","gp":"凌空北路站","it":"06:09","ip":"凌空北路站"},{"w":"站台监护","tr":"","dir":"","gt":"06:09","gp":"","it":"06:32","ip":""},{"w":"休息","tr":"","dir":"","gt":"06:32","gp":"","it":"06:47","ip":""},{"w":"驾驶","tr":"22001","dir":"下行","gt":"06:47","gp":"凌空北路站","it":"08:04","ip":"凌空北路站"}]}]},{"ban":"早中班","shift":"早班","people":[{"id":"凌空北路_早班_1","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"05:54","gp":"","it":"06:09","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"06:09","gp":"","it":"06:32","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"06:32","gp":"","it":"07:23","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"07:23","gp":"","it":"08:00","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:00","gp":"","it":"08:40","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"08:40","gp":"","it":"09:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"09:27","gp":"","it":"09:57","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"09:57","gp":"","it":"10:37","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:37","gp":"","it":"11:37","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"11:37","gp":"","it":"12:07","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"12:07","gp":"","it":"12:22","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"12:22","gp":"","it":"12:52","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"12:52","gp":"","it":"14:00","ip":""}]}]},{"ban":"早中班","shift":"中班","people":[{"id":"凌空北路_中班_1","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"13:52","gp":"","it":"14:22","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"14:22","gp":"","it":"15:22","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"15:22","gp":"","it":"15:52","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"15:52","gp":"","it":"17:12","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:12","gp":"","it":"17:42","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"17:42","gp":"","it":"18:56","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"18:56","gp":"","it":"19:14","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:14","gp":"","it":"20:13","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"20:13","gp":"","it":"20:31","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:31","gp":"","it":"21:18","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"21:18","gp":"","it":"21:58","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"21:58","gp":"","it":"22:23","ip":""}]}]}],"长兴岛":[{"ban":"大四班","shift":"日班","people":[{"id":"长兴岛_日班_1","tasks":[{"w":"驾驶","tr":"22002","dir":"上行","gt":"07:53","gp":"长兴岛站","it":"08:31","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"08:31","gp":"","it":"08:46","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"08:46","gp":"","it":"09:33","ip":""},{"w":"休息","tr":"","dir":"","gt":"09:33","gp":"","it":"09:48","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"09:48","gp":"长兴岛站","it":"11:18","ip":"长兴岛站"},{"w":"吃饭","tr":"","dir":"","gt":"11:18","gp":"","it":"11:48","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"11:48","gp":"","it":"12:33","ip":""},{"w":"休息","tr":"","dir":"","gt":"12:33","gp":"","it":"12:48","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"12:48","gp":"长兴岛站","it":"14:18","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"14:18","gp":"","it":"14:33","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"14:33","gp":"","it":"15:33","ip":""},{"w":"休息","tr":"","dir":"","gt":"15:33","gp":"","it":"15:48","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"15:48","gp":"长兴岛站","it":"16:32","ip":"长兴岛站"}]},{"id":"长兴岛_日班_2","tasks":[{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"07:53","gp":"","it":"08:16","ip":""},{"w":"休息","tr":"","dir":"","gt":"08:16","gp":"","it":"08:31","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"08:31","gp":"长兴岛站","it":"09:48","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"09:48","gp":"","it":"10:03","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"10:03","gp":"","it":"10:48","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"10:48","gp":"","it":"11:18","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"11:18","gp":"长兴岛站","it":"12:48","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"12:48","gp":"","it":"13:03","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"13:03","gp":"","it":"14:03","ip":""},{"w":"休息","tr":"","dir":"","gt":"14:03","gp":"","it":"14:18","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"14:18","gp":"长兴岛站","it":"15:48","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"15:48","gp":"","it":"16:03","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"16:03","gp":"","it":"16:32","ip":""}]},{"id":"长兴岛_日班_3","tasks":[{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"07:53","gp":"","it":"08:46","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"08:46","gp":"","it":"09:33","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"09:33","gp":"","it":"11:48","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"11:48","gp":"","it":"12:18","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"12:18","gp":"","it":"12:33","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"12:33","gp":"","it":"14:33","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"14:33","gp":"","it":"15:33","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"15:33","gp":"","it":"16:32","ip":""}]}]},{"ban":"大四班","shift":"夜班","people":[{"id":"长兴岛_夜班_1","tasks":[{"w":"驾驶","tr":"22002","dir":"上行","gt":"16:32","gp":"长兴岛站","it":"17:15","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"17:15","gp":"","it":"17:30","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"17:30","gp":"","it":"18:02","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"18:02","gp":"","it":"18:32","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"18:32","gp":"长兴岛站","it":"19:49","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"19:49","gp":"","it":"20:04","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"20:04","gp":"","it":"20:57","ip":""},{"w":"休息","tr":"","dir":"","gt":"20:57","gp":"","it":"21:12","ip":""},{"w":"回库","tr":"22002","dir":"下行","gt":"21:12","gp":"长兴岛站","it":"22:20","ip":"陈家镇入场线"}]},{"id":"长兴岛_夜班_2","tasks":[{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"16:32","gp":"","it":"17:15","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"17:15","gp":"长兴岛站","it":"18:32","ip":"长兴岛站"},{"w":"吃饭","tr":"","dir":"","gt":"18:32","gp":"","it":"19:02","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"19:02","gp":"","it":"19:34","ip":""},{"w":"休息","tr":"","dir":"","gt":"19:34","gp":"","it":"19:49","ip":""},{"w":"驾驶","tr":"22002","dir":"下行","gt":"19:49","gp":"长兴岛站","it":"21:12","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"21:12","gp":"","it":"21:27","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"21:27","gp":"","it":"22:30","ip":""}]},{"id":"长兴岛_夜班_3","tasks":[{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"16:32","gp":"","it":"17:30","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:32","gp":"","it":"18:02","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"18:02","gp":"","it":"20:04","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"20:04","gp":"","it":"20:57","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"20:57","gp":"","it":"22:30","ip":""}]}]},{"ban":"大四班","shift":"夜出班","people":[{"id":"长兴岛_夜出班_1","tasks":[{"w":"巡道","tr":"22002","dir":"下行","gt":"05:16","gp":"陈家镇出场线","it":"06:36","ip":"长兴岛站"},{"w":"休息","tr":"","dir":"","gt":"06:36","gp":"","it":"06:51","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"06:51","gp":"","it":"07:53","ip":""}]},{"id":"长兴岛_夜出班_2","tasks":[{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"05:40","gp":"","it":"06:21","ip":""},{"w":"休息","tr":"","dir":"","gt":"06:21","gp":"","it":"06:36","ip":""},{"w":"驾驶","tr":"22002","dir":"上行","gt":"06:36","gp":"长兴岛站","it":"07:14","ip":"长兴岛站"},{"w":"驾驶","tr":"22002","dir":"下行","gt":"07:14","gp":"长兴岛站","it":"07:53","ip":"长兴岛站"}]},{"id":"长兴岛_夜出班_3","tasks":[{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"05:40","gp":"","it":"06:51","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"06:51","gp":"","it":"08:00","ip":""}]}]},{"ban":"早中班","shift":"早班","people":[{"id":"长兴岛_早班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"05:59","gp":"","it":"06:21","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"06:21","gp":"","it":"07:53","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"07:53","gp":"","it":"08:16","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"08:16","gp":"","it":"10:03","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"10:03","gp":"","it":"10:18","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"10:18","gp":"","it":"10:48","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"10:48","gp":"","it":"13:03","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"13:03","gp":"","it":"14:00","ip":""}]}]},{"ban":"早中班","shift":"中班","people":[{"id":"长兴岛_中班_1","tasks":[{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"14:03","gp":"","it":"16:03","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"16:03","gp":"","it":"17:15","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"17:15","gp":"","it":"19:02","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"19:02","gp":"","it":"19:32","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"19:34","gp":"","it":"21:27","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"21:27","gp":"","it":"22:00","ip":""}]}]}],"陈家镇":[{"ban":"大四班","shift":"日班","people":[{"id":"陈家镇_日班_1","tasks":[{"w":"驾驶","tr":"22008","dir":"下行","gt":"07:40","gp":"陈家镇站","it":"08:57","ip":"陈家镇站"},{"w":"休息","tr":"","dir":"","gt":"08:57","gp":"","it":"09:12","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"09:12","gp":"","it":"10:04","ip":""},{"w":"休息","tr":"","dir":"","gt":"10:04","gp":"","it":"10:19","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"10:19","gp":"陈家镇站","it":"11:49","ip":"陈家镇站"},{"w":"吃饭","tr":"","dir":"","gt":"11:49","gp":"","it":"12:19","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"12:19","gp":"","it":"13:04","ip":""},{"w":"休息","tr":"","dir":"","gt":"13:04","gp":"","it":"13:19","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"13:19","gp":"陈家镇站","it":"14:49","ip":"陈家镇站"},{"w":"休息","tr":"","dir":"","gt":"14:49","gp":"","it":"15:04","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"15:04","gp":"","it":"16:04","ip":""},{"w":"休息","tr":"","dir":"","gt":"16:04","gp":"","it":"16:19","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"16:19","gp":"陈家镇站","it":"17:41","ip":"陈家镇站"}]},{"id":"陈家镇_日班_2","tasks":[{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"07:40","gp":"","it":"08:42","ip":""},{"w":"休息","tr":"","dir":"","gt":"08:42","gp":"","it":"08:57","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"08:57","gp":"陈家镇站","it":"10:19","ip":"陈家镇站"},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"10:19","gp":"","it":"11:19","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"11:19","gp":"","it":"11:49","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"11:49","gp":"陈家镇站","it":"13:19","ip":"陈家镇站"},{"w":"休息","tr":"","dir":"","gt":"13:19","gp":"","it":"13:34","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"13:34","gp":"","it":"14:34","ip":""},{"w":"休息","tr":"","dir":"","gt":"14:34","gp":"","it":"14:49","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"14:49","gp":"陈家镇站","it":"16:19","ip":"陈家镇站"},{"w":"休息","tr":"","dir":"","gt":"16:19","gp":"","it":"16:34","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"16:34","gp":"","it":"17:41","ip":""}]},{"id":"陈家镇_日班_3","tasks":[{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"07:40","gp":"","it":"09:12","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"09:12","gp":"","it":"10:04","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"10:04","gp":"","it":"12:19","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"12:19","gp":"","it":"12:49","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"12:49","gp":"","it":"13:04","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"13:04","gp":"","it":"15:04","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"15:04","gp":"","it":"16:04","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"16:04","gp":"","it":"17:41","ip":""}]}]},{"ban":"大四班","shift":"夜班","people":[{"id":"陈家镇_夜班_1","tasks":[{"w":"驾驶","tr":"22008","dir":"下行","gt":"17:41","gp":"陈家镇站","it":"18:58","ip":"陈家镇站"},{"w":"吃饭","tr":"","dir":"","gt":"18:58","gp":"","it":"19:28","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"19:28","gp":"","it":"20:01","ip":""},{"w":"休息","tr":"","dir":"","gt":"20:01","gp":"","it":"20:16","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"20:16","gp":"陈家镇站","it":"21:40","ip":"陈家镇站"},{"w":"休息","tr":"","dir":"","gt":"21:40","gp":"","it":"21:55","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"21:55","gp":"","it":"22:29","ip":""},{"w":"休息","tr":"","dir":"","gt":"22:29","gp":"","it":"22:44","ip":""},{"w":"回库","tr":"22008","dir":"上行","gt":"22:44","gp":"陈家镇站","it":"22:57","ip":"陈家镇入场线"}]},{"id":"陈家镇_夜班_2","tasks":[{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"17:41","gp":"","it":"18:28","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"18:28","gp":"","it":"18:58","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"18:58","gp":"陈家镇站","it":"20:16","ip":"陈家镇站"},{"w":"休息","tr":"","dir":"","gt":"20:16","gp":"","it":"20:31","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"20:31","gp":"","it":"21:25","ip":""},{"w":"休息","tr":"","dir":"","gt":"21:25","gp":"","it":"21:40","ip":""},{"w":"驾驶","tr":"22008","dir":"下行","gt":"21:40","gp":"陈家镇站","it":"22:44","ip":"陈家镇站"},{"w":"休息","tr":"","dir":"","gt":"22:44","gp":"","it":"22:59","ip":""}]},{"id":"陈家镇_夜班_3","tasks":[{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"17:41","gp":"","it":"19:28","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"19:28","gp":"","it":"19:58","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"20:01","gp":"","it":"21:55","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"21:55","gp":"","it":"22:29","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"22:29","gp":"","it":"23:07","ip":""}]}]},{"ban":"大四班","shift":"夜出班","people":[{"id":"陈家镇_夜出班_1","tasks":[{"w":"出库","tr":"22008","dir":"下行","gt":"06:09","gp":"陈家镇出场线","it":"06:21","ip":"陈家镇站"},{"w":"休息","tr":"","dir":"","gt":"06:21","gp":"","it":"06:36","ip":""},{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"06:36","gp":"","it":"07:40","ip":""}]},{"id":"陈家镇_夜出班_2","tasks":[{"w":"驾驶","tr":"22008","dir":"下行","gt":"06:21","gp":"陈家镇站","it":"07:40","ip":"陈家镇站"}]},{"id":"陈家镇_夜出班_3","tasks":[{"w":"站台监护（上行）","tr":"","dir":"上行","gt":"05:59","gp":"","it":"06:36","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"06:36","gp":"","it":"08:00","ip":""}]}]},{"ban":"早中班","shift":"早班","people":[{"id":"陈家镇_早班_1","tasks":[{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"05:59","gp":"","it":"07:40","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"07:40","gp":"","it":"08:42","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"08:42","gp":"","it":"10:19","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"10:19","gp":"","it":"10:49","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"10:49","gp":"","it":"11:19","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"11:19","gp":"","it":"13:34","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"13:34","gp":"","it":"14:00","ip":""}]}]},{"ban":"早中班","shift":"中班","people":[{"id":"陈家镇_中班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"14:01","gp":"","it":"14:34","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"14:34","gp":"","it":"16:34","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"16:34","gp":"","it":"17:58","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:58","gp":"","it":"18:28","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"18:28","gp":"","it":"20:31","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"20:31","gp":"","it":"21:25","ip":""},{"w":"站台监护（下行）","tr":"","dir":"下行","gt":"21:25","gp":"","it":"23:07","ip":""}]}]}],"东滩":[{"ban":"大四班","shift":"日班","people":[{"id":"东滩_日班_1","tasks":[{"w":"驾驶","tr":"22013","dir":"下行","gt":"07:56","gp":"东滩站","it":"09:13","ip":"东滩站"},{"w":"休息","tr":"","dir":"","gt":"09:13","gp":"","it":"09:28","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"09:28","gp":"","it":"10:19","ip":""},{"w":"休息","tr":"","dir":"","gt":"10:19","gp":"","it":"10:34","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"10:34","gp":"东滩站","it":"12:04","ip":"东滩站"},{"w":"吃饭","tr":"","dir":"","gt":"12:04","gp":"","it":"12:34","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"12:34","gp":"","it":"13:19","ip":""},{"w":"休息","tr":"","dir":"","gt":"13:19","gp":"","it":"13:34","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"13:34","gp":"东滩站","it":"15:04","ip":"东滩站"},{"w":"休息","tr":"","dir":"","gt":"15:04","gp":"","it":"15:19","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"15:19","gp":"","it":"16:36","ip":""}]},{"id":"东滩_日班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"07:56","gp":"","it":"08:58","ip":""},{"w":"休息","tr":"","dir":"","gt":"08:58","gp":"","it":"09:13","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"09:13","gp":"东滩站","it":"10:34","ip":"东滩站"},{"w":"休息","tr":"","dir":"","gt":"10:34","gp":"","it":"10:49","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:49","gp":"","it":"11:34","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"11:34","gp":"","it":"12:04","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"12:04","gp":"东滩站","it":"13:34","ip":"东滩站"},{"w":"休息","tr":"","dir":"","gt":"13:34","gp":"","it":"13:49","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"13:49","gp":"","it":"14:49","ip":""},{"w":"休息","tr":"","dir":"","gt":"14:49","gp":"","it":"15:04","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"15:04","gp":"东滩站","it":"16:36","ip":"东滩站"}]}]},{"ban":"大四班","shift":"夜班","people":[{"id":"东滩_夜班_1","tasks":[{"w":"驾驶","tr":"22013","dir":"下行","gt":"16:36","gp":"东滩站","it":"17:57","ip":"东滩站"},{"w":"吃饭","tr":"","dir":"","gt":"17:57","gp":"","it":"18:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"18:27","gp":"","it":"18:59","ip":""},{"w":"休息","tr":"","dir":"","gt":"18:59","gp":"","it":"19:14","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"19:14","gp":"东滩站","it":"20:30","ip":"东滩站"},{"w":"休息","tr":"","dir":"","gt":"20:30","gp":"","it":"20:45","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:45","gp":"","it":"21:38","ip":""},{"w":"休息","tr":"","dir":"","gt":"21:38","gp":"","it":"21:53","ip":""},{"w":"回库","tr":"22013","dir":"下行","gt":"21:53","gp":"东滩站","it":"23:08","ip":"陈家镇入场线"}]},{"id":"东滩_夜班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"16:36","gp":"","it":"17:27","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:27","gp":"","it":"17:57","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"17:57","gp":"东滩站","it":"19:14","ip":"东滩站"},{"w":"休息","tr":"","dir":"","gt":"19:14","gp":"","it":"19:29","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:29","gp":"","it":"20:15","ip":""},{"w":"休息","tr":"","dir":"","gt":"20:15","gp":"","it":"20:30","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"20:30","gp":"东滩站","it":"21:53","ip":"东滩站"},{"w":"休息","tr":"","dir":"","gt":"21:53","gp":"","it":"22:08","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"22:08","gp":"","it":"23:18","ip":""}]}]},{"ban":"大四班","shift":"夜出班","people":[{"id":"东滩_夜出班_1","tasks":[{"w":"出库","tr":"22013","dir":"下行","gt":"06:33","gp":"陈家镇出场线","it":"06:39","ip":"东滩站"},{"w":"休息","tr":"","dir":"","gt":"06:39","gp":"","it":"06:54","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"06:54","gp":"","it":"07:56","ip":""}]},{"id":"东滩_夜出班_2","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"05:40","gp":"","it":"06:24","ip":""},{"w":"休息","tr":"","dir":"","gt":"06:24","gp":"","it":"06:39","ip":""},{"w":"驾驶","tr":"22013","dir":"下行","gt":"06:39","gp":"东滩站","it":"07:56","ip":"东滩站"}]}]},{"ban":"早中班","shift":"早班","people":[{"id":"东滩_早班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"06:01","gp":"","it":"06:24","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"06:24","gp":"","it":"06:54","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"06:54","gp":"","it":"08:58","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:58","gp":"","it":"09:28","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"09:28","gp":"","it":"10:19","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:19","gp":"","it":"10:49","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"10:49","gp":"","it":"11:04","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"11:04","gp":"","it":"11:34","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"11:34","gp":"","it":"12:34","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"12:34","gp":"","it":"13:19","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"13:19","gp":"","it":"13:49","ip":""}]}]},{"ban":"早中班","shift":"中班","people":[{"id":"东滩_中班_1","tasks":[{"w":"车站其他任务","tr":"","dir":"","gt":"14:00","gp":"","it":"14:49","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"14:49","gp":"","it":"15:19","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"15:19","gp":"","it":"17:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"17:27","gp":"","it":"18:27","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"18:27","gp":"","it":"18:57","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"18:59","gp":"","it":"19:29","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"19:29","gp":"","it":"20:15","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:15","gp":"","it":"20:45","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"20:45","gp":"","it":"21:38","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"21:38","gp":"","it":"22:08","ip":""}]}]}],"裕安":[{"ban":"大四班","shift":"日班","people":[{"id":"裕安_日班_1","tasks":[{"w":"驾驶","tr":"22011","dir":"下行","gt":"07:24","gp":"裕安站","it":"08:41","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"08:41","gp":"","it":"08:56","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:56","gp":"","it":"09:31","ip":""},{"w":"休息","tr":"","dir":"","gt":"09:31","gp":"","it":"09:46","ip":""},{"w":"驾驶","tr":"22009","dir":"下行","gt":"09:46","gp":"裕安站","it":"11:16","ip":"裕安站"},{"w":"吃饭","tr":"","dir":"","gt":"11:16","gp":"","it":"11:46","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"11:46","gp":"","it":"12:31","ip":""},{"w":"休息","tr":"","dir":"","gt":"12:31","gp":"","it":"12:46","ip":""},{"w":"驾驶","tr":"22009","dir":"下行","gt":"12:46","gp":"裕安站","it":"14:16","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"14:16","gp":"","it":"14:31","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"14:31","gp":"","it":"15:31","ip":""},{"w":"休息","tr":"","dir":"","gt":"15:31","gp":"","it":"15:46","ip":""},{"w":"驾驶","tr":"22009","dir":"下行","gt":"15:46","gp":"裕安站","it":"17:16","ip":"裕安站"}]},{"id":"裕安_日班_2","tasks":[{"w":"驾驶","tr":"22009","dir":"下行","gt":"08:27","gp":"裕安站","it":"09:46","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"09:46","gp":"","it":"10:01","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:01","gp":"","it":"10:46","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"10:46","gp":"","it":"11:16","ip":""},{"w":"驾驶","tr":"22009","dir":"下行","gt":"11:16","gp":"裕安站","it":"12:46","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"12:46","gp":"","it":"13:01","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"13:01","gp":"","it":"14:01","ip":""},{"w":"休息","tr":"","dir":"","gt":"14:01","gp":"","it":"14:16","ip":""},{"w":"驾驶","tr":"22009","dir":"下行","gt":"14:16","gp":"裕安站","it":"15:46","ip":"裕安站"},{"w":"站台监护","tr":"","dir":"","gt":"15:46","gp":"","it":"17:00","ip":""}]},{"id":"裕安_日班_3","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"08:00","gp":"","it":"08:26","ip":""},{"w":"休息","tr":"","dir":"","gt":"08:26","gp":"","it":"08:41","ip":""},{"w":"驾驶","tr":"22011","dir":"下行","gt":"08:41","gp":"裕安站","it":"09:56","ip":"裕安站"},{"w":"无人回库","tr":"22011","dir":"上行","gt":"09:56","gp":"裕安站","it":"09:59","ip":"陈家镇入场线"},{"w":"车站其他任务","tr":"","dir":"","gt":"09:59","gp":"","it":"17:00","ip":""}]}]},{"ban":"大四班","shift":"夜班","people":[{"id":"裕安_夜班_1","tasks":[{"w":"无人出库","tr":"22015","dir":"下行","gt":"17:09","gp":"陈家镇出场线","it":"17:12","ip":"裕安站"},{"w":"驾驶","tr":"22015","dir":"下行","gt":"17:12","gp":"裕安站","it":"18:28","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"18:28","gp":"","it":"18:35","ip":""},{"w":"驾驶","tr":"22009","dir":"下行","gt":"18:35","gp":"裕安站","it":"19:52","ip":"裕安站"},{"w":"吃饭","tr":"","dir":"","gt":"19:52","gp":"","it":"20:22","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:22","gp":"","it":"20:56","ip":""},{"w":"休息","tr":"","dir":"","gt":"20:56","gp":"","it":"21:11","ip":""},{"w":"回库","tr":"22009","dir":"下行","gt":"21:11","gp":"裕安站","it":"22:32","ip":"陈家镇入场线"}]},{"id":"裕安_夜班_2","tasks":[{"w":"驾驶","tr":"22009","dir":"下行","gt":"17:16","gp":"裕安站","it":"18:35","ip":"裕安站"},{"w":"吃饭","tr":"","dir":"","gt":"18:35","gp":"","it":"19:05","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:05","gp":"","it":"19:30","ip":""},{"w":"休息","tr":"","dir":"","gt":"19:30","gp":"","it":"19:45","ip":""},{"w":"回库","tr":"22015","dir":"上行","gt":"19:45","gp":"裕安站","it":"20:38","ip":"东靖路出场线"}]},{"id":"裕安_夜班_3","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"17:00","gp":"","it":"17:58","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"17:58","gp":"","it":"18:28","ip":""},{"w":"驾驶","tr":"22015","dir":"下行","gt":"18:28","gp":"裕安站","it":"19:45","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"19:45","gp":"","it":"19:52","ip":""},{"w":"驾驶","tr":"22009","dir":"下行","gt":"19:52","gp":"裕安站","it":"21:11","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"21:11","gp":"","it":"21:26","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"21:26","gp":"","it":"22:42","ip":""}]}]},{"ban":"大四班","shift":"夜出班","people":[{"id":"裕安_夜出班_1","tasks":[{"w":"跟车出库","tr":"22006","dir":"下行","gt":"05:30","gp":"陈家镇车场","it":"06:23","ip":"长兴岛站"},{"w":"驾驶","tr":"22011","dir":"下行","gt":"06:23","gp":"长兴岛站","it":"07:24","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"07:24","gp":"","it":"07:39","ip":""}]},{"id":"裕安_夜出班_2","tasks":[{"w":"出库","tr":"22009","dir":"下行","gt":"06:15","gp":"东靖路入场线","it":"07:10","ip":"裕安站"},{"w":"休息","tr":"","dir":"","gt":"07:10","gp":"","it":"07:25","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"07:25","gp":"","it":"08:00","ip":""}]},{"id":"裕安_夜出班_3","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"06:05","gp":"","it":"06:55","ip":""},{"w":"休息","tr":"","dir":"","gt":"06:55","gp":"","it":"07:10","ip":""},{"w":"驾驶","tr":"22009","dir":"下行","gt":"07:10","gp":"裕安站","it":"08:27","ip":"裕安站"}]}]},{"ban":"早中班","shift":"早班","people":[{"id":"裕安_早班_1","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"06:55","gp":"","it":"07:25","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"07:25","gp":"","it":"08:27","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"08:27","gp":"","it":"08:56","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"08:56","gp":"","it":"09:31","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"09:31","gp":"","it":"10:01","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"10:01","gp":"","it":"10:46","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"10:46","gp":"","it":"11:46","ip":""},{"w":"吃饭","tr":"","dir":"","gt":"11:46","gp":"","it":"12:16","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"12:16","gp":"","it":"12:31","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"12:31","gp":"","it":"13:01","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"13:01","gp":"","it":"14:00","ip":""}]}]},{"ban":"早中班","shift":"中班","people":[{"id":"裕安_中班_1","tasks":[{"w":"站台监护","tr":"","dir":"","gt":"14:01","gp":"","it":"14:31","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"14:31","gp":"","it":"15:31","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"15:31","gp":"","it":"15:46","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"15:46","gp":"","it":"17:58","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"17:58","gp":"","it":"19:05","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"19:05","gp":"","it":"19:30","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"19:30","gp":"","it":"20:22","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"20:22","gp":"","it":"20:56","ip":""},{"w":"站台监护","tr":"","dir":"","gt":"20:56","gp":"","it":"21:26","ip":""},{"w":"车站其他任务","tr":"","dir":"","gt":"21:26","gp":"","it":"22:00","ip":""}]}]}]},"yard":{"wd":[{"title":"东靖路车场（13车跑图演练）工作日出库表","rows":[{"st":"凌空北路站","tr":"22003","c":"05:30:07","d":"05:25:07","e":"04:55:07","f":"04:25:07","note":"巡道（凌-金）\n首班车（金-裕）","h":"22014","i":"22012"},{"st":"金吉路站","tr":"22004","c":"05:41:46","d":"05:36:46","e":"05:06:46","f":"04:36:46","note":"备车无人值乘出库","h":"","i":""},{"st":"金吉路站","tr":"22005","c":"05:49:46","d":"05:44:46","e":"05:14:46","f":"04:44:46","note":"","h":"22012","i":"22008"},{"st":"高宝路站","tr":"22007","c":"06:08:17","d":"06:03:17","e":"05:33:17","f":"05:03:17","note":"","h":"22007","i":"金吉轮乘"},{"st":"裕安路站","tr":"22009","c":"06:14:39","d":"06:09:39","e":"04:55:07","f":"04:25:07","note":"库内热备","h":"22015","i":"22006"},{"st":"长兴岛站","tr":"22010","c":"06:20:32","d":"06:15:32","e":"05:45:32","f":"05:15:32","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"22014","c":"16:49:39","d":"16:44:39","e":"16:14:39","f":"","note":"晚高峰出库","h":"","i":""},{"st":"长兴岛站","tr":"22016","c":"21:40:42","d":"21:35:42","e":"21:05:42","f":"","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"","c":"","d":"","e":"","f":"","note":"工22003/双22007\n无人值守回库","h":"","i":""}]},{"title":"陈家镇车场（13车跑图演练）工作日出库表","rows":[{"st":"长兴岛站","tr":"22002","c":"05:15:32","d":"05:10:32","e":"04:40:32","f":"04:10:32","note":"巡道（裕-凌）","h":"22002","i":"22002"},{"st":"申江路站","tr":"22006","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"首班车（裕-金）","h":"22006","i":"22001"},{"st":"陈家镇站","tr":"22008","c":"06:09:07","d":"06:04:07","e":"05:34:07","f":"05:04:07","note":"","h":"22008","i":"22011"},{"st":"金吉路站","tr":"22012","c":"06:26:10","d":"06:21:10","e":"05:51:10","f":"05:21:10","note":"","h":"22005","i":"22003"},{"st":"东滩站","tr":"22013","c":"06:33:10","d":"06:28:10","e":"04:40:32","f":"04:10:32","note":"库内热备","h":"22013","i":"22005"},{"st":"裕安路站","tr":"22015","c":"17:09:15","d":"17:04:15","e":"16:34:15","f":"","note":"晚高峰出库","h":"","i":""},{"st":"凌空北路站","tr":"22017","c":"21:54:35","d":"21:49:35","e":"21:19:35","f":"","note":"末班车无人值乘出库","h":"","i":""},{"st":"裕安路站","tr":"22011","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"跟车出库至长兴岛\n值乘过夜车","h":"22009","i":"22010"}]}],"hd":[{"title":"东靖路车场（13车跑图演练）节假日出库表","rows":[{"st":"金吉路站","tr":"22003","c":"05:30:07","d":"05:25:07","e":"04:55:07","f":"04:25:07","note":"巡道（凌-金）\n首班车（金-裕）","h":"22012","i":"22008"},{"st":"金吉路站","tr":"22004","c":"05:41:46","d":"05:36:46","e":"05:06:46","f":"04:36:46","note":"备车无人值乘出库","h":"","i":""},{"st":"高宝路站","tr":"22005","c":"05:49:46","d":"05:44:46","e":"05:14:46","f":"04:44:46","note":"","h":"22007","i":"金吉轮乘"},{"st":"凌空北路站","tr":"22007","c":"06:11:29","d":"06:06:29","e":"04:55:07","f":"04:25:07","note":"库内热备","h":"22014","i":"22012"},{"st":"长兴岛站","tr":"22009","c":"06:22:09","d":"06:17:09","e":"05:47:09","f":"05:17:09","note":"备车无人值乘出库","h":"","i":""},{"st":"长兴岛站","tr":"22014","c":"22:38:42","d":"22:33:42","e":"22:03:42","f":"","note":"备车无人值乘出库","h":"","i":""},{"st":"凌空北路站","tr":"","c":"","d":"","e":"","f":"","note":"工22003/双22007\n无人值守回库","h":"","i":""},{"st":"裕安路站","tr":"","c":"","d":"","e":"","f":"","note":"裕安2回裕安待命","h":"22015","i":"22006"}]},{"title":"陈家镇车场（13车跑图演练）节假日出库表","rows":[{"st":"长兴岛站","tr":"22002","c":"05:17:13","d":"05:12:13","e":"04:42:13","f":"04:12:13","note":"巡道（裕-凌）","h":"22002","i":"22002"},{"st":"申江路站","tr":"22006","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"首班车（裕-金）","h":"22006","i":"22001"},{"st":"金吉路站","tr":"22008","c":"06:17:57","d":"06:12:57","e":"05:42:57","f":"05:12:57","note":"","h":"22005","i":"22003"},{"st":"陈家镇站","tr":"22011","c":"06:27:51","d":"06:22:51","e":"05:52:51","f":"05:22:51","note":"","h":"22008","i":"22011"},{"st":"东滩站","tr":"22012","c":"06:44:54","d":"06:39:54","e":"04:42:13","f":"04:12:13","note":"库内热备","h":"22013","i":"22005"},{"st":"凌空北路站","tr":"22013","c":"21:54:35","d":"21:49:35","e":"21:19:35","f":"","note":"末班车无人值乘出库","h":"","i":""},{"st":"裕安路站","tr":"22010","c":"05:55:55","d":"05:50:55","e":"05:20:55","f":"04:50:55","note":"跟车出库至长兴岛\n值乘过夜车","h":"22009","i":"22010"}]}]}};
+  var STORE_DATA = 'lk_data_v3';
+  var stored = null;
+  try { stored = JSON.parse(localStorage.getItem(STORE_DATA) || 'null'); } catch(e){ stored = null; }
+  function mergeData(){
+    if (!stored || !stored.tasks) return BUILTIN;
+    var sts = Object.keys(stored.tasks).filter(function(x){ return BUILTIN.stations.indexOf(x) >= 0; });
+    return { stations: sts.length ? sts : BUILTIN.stations,
+             teams: stored.teams || BUILTIN.teams,
+             tasks: stored.tasks,
+             yard: stored.yard || BUILTIN.yard,
+             tasksHd: stored.tasksHd || BUILTIN.tasksHd };
+  }
+  var DATA = mergeData();
   var ANCHOR = new Date(2026, 11, 1);
-  var SHIFTS = ['day','night','rest','rest'];
+  var SHIFTS = ['day','night','nout','rest'];
   var WD = ['日','一','二','三','四','五','六'];
-  var STORE = 'lk_roster_overrides_v1';
+  var SHIFT_CN = {day:'白班', night:'夜班', nout:'夜出班', rest:'休息'};
+  var SHORT = {day:'白', night:'夜', nout:'夜出', rest:'休'};
+  var BLOCK = {day:'日班', night:'夜班', nout:'夜出班'};
+  var MIDBLOCK = {day:'早班', night:'中班', nout:'早班'};
+  var STORE_ME = 'lk_me_v2';
+  var STORE_OVR = 'lk_roster_overrides_v1';
 
   var $ = function(s){ return document.querySelector(s); };
   var pad = function(n){ return String(n).padStart(2,'0'); };
   var mod = function(n,m){ return ((n % m) + m) % m; };
   var keyOf = function(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
-  var parseKey = function(k){ var p=k.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); };
+  var parseKey = function(k){ var p = k.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); };
   var dayDiff = function(a,b){
     return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())
                     - Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/86400000);
   };
+  var esc = function(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  };
 
   var overrides = {};
-  try { overrides = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ overrides = {}; }
-  var persist = function(){ try { localStorage.setItem(STORE, JSON.stringify(overrides)); } catch(e){} };
+  try { overrides = JSON.parse(localStorage.getItem(STORE_OVR) || '{}') || {}; } catch(e){ overrides = {}; }
+  var persistOvr = function(){ try { localStorage.setItem(STORE_OVR, JSON.stringify(overrides)); } catch(e){} };
+
+  var me = '';
+  try { me = localStorage.getItem(STORE_ME) || ''; } catch(e){ me = ''; }
+  var setMe = function(v){ me = v || ''; try { localStorage.setItem(STORE_ME, me); } catch(e){} };
 
   var now = new Date();
   var todayKey = keyOf(now);
   var state = { y: now.getFullYear(), m: now.getMonth(), sel: todayKey, view: null, tab: 'roster' };
 
-  function shiftOf(d){
+  function shiftInfo(d){
     var diff = dayDiff(d, ANCHOR);
     return { diff: diff, cycle: Math.floor(diff/4), pos: mod(diff,4), shift: SHIFTS[mod(diff,4)] };
   }
@@ -283,14 +613,39 @@ details[open] summary::after{transform:rotate(90deg)}
     var w = d.getDay();
     return (w === 0 || w === 6) ? 'hd' : 'wd';
   }
-  function teamOf(st){ return DATA.teams[st] || []; }
-  function nameFor(st, seq, cycle){
-    var t = teamOf(st);
-    if (!t.length) return '';
-    return t[mod(seq - 1 - cycle, t.length)];
+  function team(st){ return DATA.teams[st] || []; }
+  function nameAt(st, idx, cycle){
+    var t = team(st);
+    return t.length ? t[mod(idx - 1 - cycle, t.length)] : '';
   }
-  function shiftLabel(s){ return s === 'day' ? '白班' : s === 'night' ? '夜班' : '休息'; }
-  function shiftShort(s){ return s === 'day' ? '白' : s === 'night' ? '夜' : '休'; }
+  function stationOf(name){
+    for (var s in DATA.teams) if (DATA.teams[s].indexOf(name) >= 0) return s;
+    return null;
+  }
+  function ds(type){ return (type === 'hd' && DATA.tasksHd) ? DATA.tasksHd : DATA.tasks; }
+  function blocksOf(st, shiftName, type){
+    var arr = ((ds(type) || {})[st] || []);
+    for (var i = 0; i < arr.length; i++) if (arr[i].shift === shiftName) return arr[i];
+    return null;
+  }
+  function slotIndex(id){
+    var m = String(id).match(/_(\d+)$/);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+  function personInfo(st, block, cycle, idx){
+    if (!block || !block.people[idx]) return null;
+    var p = block.people[idx];
+    var tasks = p.tasks || [];
+    if (!tasks.length) return null;
+    var first = tasks[0], last = tasks[tasks.length - 1];
+    return {
+      slot: idx + 1,
+      name: nameAt(st, idx + 1, cycle),
+      tasks: tasks,
+      pick: { t: first.gt, p: first.gp, tr: first.tr, w: first.w },
+      drop: { t: last.it, p: last.ip, tr: last.tr, w: last.w }
+    };
+  }
 
   /* ---------------- calendar ---------------- */
   function renderCalendar(){
@@ -299,21 +654,20 @@ details[open] summary::after{transform:rotate(90deg)}
     var days = new Date(state.y, state.m + 1, 0).getDate();
     var lead = (first.getDay() + 6) % 7;
     var html = '';
-    for (var i = 0; i < lead; i++) html += '<div class="cell out"></div>';
+    for (var i = 0; i < lead; i++) html += '<div class="cw"></div>';
     for (var day = 1; day <= days; day++){
       var d = new Date(state.y, state.m, day);
       var k = keyOf(d);
-      var info = shiftOf(d);
+      var info = shiftInfo(d);
       var cls = ['cell', 'sh-' + info.shift];
       if (d.getDay() === 6) cls.push('sat');
       if (d.getDay() === 0) cls.push('sun');
       if (k === state.sel) cls.push('sel');
       if (k === todayKey) cls.push('today');
       if (overrides[k]) cls.push('ov');
-      html += '<button class="' + cls.join(' ') + '" data-key="' + k + '" aria-label="' +
-              (d.getMonth()+1) + '月' + day + '日 ' + shiftLabel(info.shift) + '">' +
-              '<span class="d">' + day + '</span>' +
-              '<span class="badge">' + shiftShort(info.shift) + '</span></button>';
+      html += '<div class="cw"><button class="' + cls.join(' ') + '" data-key="' + k + '" aria-label="' +
+              (d.getMonth()+1) + '月' + day + '日 ' + SHIFT_CN[info.shift] + '">' +
+              '<span class="d">' + day + '</span><span class="badge">' + SHORT[info.shift] + '</span></button></div>';
     }
     $('#grid').innerHTML = html;
   }
@@ -321,81 +675,191 @@ details[open] summary::after{transform:rotate(90deg)}
   function changeMonth(delta){
     var d = new Date(state.y, state.m + delta, 1);
     state.y = d.getFullYear(); state.m = d.getMonth();
-    renderCalendar();
-    renderUpcoming();
+    renderCalendar(); renderUpcoming(); renderMeCard();
   }
 
-  /* ---------------- detail sheet ---------------- */
-  function tableKey(type, shift){
-    return (type === 'hd' ? 'hd' : 'wd') + '_' + (shift === 'day' ? 'day' : 'night');
+  /* ---------------- my next shift ---------------- */
+  function myShiftOn(d){
+    var info = shiftInfo(d);
+    if (info.shift === 'rest') return null;
+    var st = stationOf(me);
+    if (!st) return null;
+    var block = blocksOf(st, BLOCK[info.shift], typeOf(d));
+    if (!block) return null;
+    var idx = -1;
+    for (var i = 0; i < block.people.length; i++){
+      if (nameAt(st, i + 1, info.cycle) === me){ idx = i; break; }
+    }
+    if (idx < 0) return null;
+    return { st: st, info: info, person: personInfo(st, block, info.cycle, idx) };
+  }
+  function nextShiftFrom(d, maxDays){
+    for (var i = 0; i < (maxDays || 30); i++){
+      var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+      var r = myShiftOn(x);
+      if (r) return { d: x, r: r };
+    }
+    return null;
+  }
+  function pairHTML(p){
+    var pick = p.pick, drop = p.drop;
+    var s1 = '<i>接</i><b>' + esc(pick.t || '—') + '</b>';
+    if (pick.p) s1 += '<em>' + esc(pick.p) + '</em>';
+    if (pick.tr) s1 += '<span class="trnum">' + esc(pick.tr) + '</span>';
+    if (!pick.p && !pick.tr) s1 += '<em>' + esc(pick.w || '') + '</em>';
+    var s2 = '<i class="dr">交</i><b>' + esc(drop.t || '—') + '</b>';
+    if (drop.p) s2 += '<em>' + esc(drop.p) + '</em>';
+    if (drop.tr) s2 += '<span class="trnum">' + esc(drop.tr) + '</span>';
+    if (!drop.p && !drop.tr) s2 += '<em>' + esc(drop.w || '') + '</em>';
+    return '<div class="pair">' + s1 + '</div><div class="pair">' + s2 + '</div>';
+  }
+  function renderMeCard(){
+    var box = $('#meCard');
+    if (!me){
+      box.className = 'mecard empty';
+      box.innerHTML = '设置<b>「我是谁」</b>之后，这里会显示你下一次几点在哪里接车、几点交车。';
+      box.onclick = openPicker;
+      return;
+    }
+    var nx = nextShiftFrom(new Date(now.getFullYear(), now.getMonth(), now.getDate()), 30);
+    if (!nx){
+      box.className = 'mecard empty';
+      box.innerHTML = '未找到 ' + esc(me) + ' 的班次，点右上角重新选择。';
+      box.onclick = openPicker;
+      return;
+    }
+    var d = nx.d, r = nx.r, p = r.person;
+    box.className = 'mecard';
+    box.innerHTML =
+      '<div class="mh">我的下一班<b>' + esc(me) + ' ›</b></div>' +
+      '<div class="md">' + (d.getMonth()+1) + '月' + d.getDate() + '日<small>周' + WD[d.getDay()] + ' · ' +
+        SHIFT_CN[r.info.shift] + ' · ' + esc(r.st) + '站</small></div>' +
+      pairHTML(p);
+    box.onclick = function(){ openSheet(keyOf(d)); };
   }
 
-  function timeLine(r){
-    var parts = [];
-    if (r.t)  parts.push('<b>' + r.t + '</b> 出勤');
-    if (r.pt) parts.push('<b>' + r.pt + '</b> 接班');
-    if (r.tr) parts.push('车次 <b>' + r.tr + '</b>');
-    return parts.join('<i>·</i>');
+  /* ---------------- upcoming ---------------- */
+  function upcomingDates(n, base){
+    var out = [];
+    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+    for (var guard = 0; out.length < n && guard < 60; guard++){
+      var info = shiftInfo(d);
+      if (info.shift !== 'rest') out.push({ d: new Date(d), info: info });
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    }
+    return out;
+  }
+  function renderUpcoming(){
+    var inThisMonth = (state.y === now.getFullYear() && state.m === now.getMonth());
+    var base = inThisMonth ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
+                           : new Date(state.y, state.m, 1);
+    var html = '';
+    upcomingDates(5, base).forEach(function(it){
+      var d = it.d, type = typeOf(d);
+      html += '<button class="up-row" data-key="' + keyOf(d) + '">' +
+        '<span class="up-d">' + (d.getMonth()+1) + '月' + d.getDate() + '日</span>' +
+        '<span class="up-w">周' + WD[d.getDay()] + '</span>' +
+        '<span class="chip ' + it.info.shift + '">' + SHIFT_CN[it.info.shift] + '</span>' +
+        '<span class="up-t">' + (type === 'hd' ? '双休日' : '工作日') + '</span>' +
+        '<span class="up-a">›</span></button>';
+    });
+    $('#upcoming').innerHTML = html;
+  }
+
+  /* ---------------- detail ---------------- */
+  function tableKey(type, shift){ return (type === 'hd' ? 'hd' : 'wd') + '_' + (shift === 'day' ? 'day' : 'night'); }
+
+  function taskListHTML(tasks){
+    var h = '<div class="tlist">';
+    tasks.forEach(function(t){
+      var bits = [];
+      if (t.tr) bits.push('<span class="tr">' + esc(t.tr) + '</span>');
+      if (t.dir) bits.push('<span class="tp">' + esc(t.dir) + '</span>');
+      if (t.p || t.ip) bits.push('<span class="tp">' + esc(t.p || '—') + ' → ' + esc(t.ip || '—') + '</span>');
+      h += '<div class="titem"><span class="tt">' + esc(t.gt || '') + (t.it ? '–' + esc(t.it) : '') +
+           '</span><span class="tw">' + esc(t.w) + '</span>' + bits.join('') + '</div>';
+    });
+    return h + '</div>';
+  }
+
+  function personRow(st, block, cycle, idx, showMe){
+    var p = personInfo(st, block, cycle, idx);
+    if (!p) return '';
+    var isMe = (p.name === me);
+    var name = p.name || ('#' + (idx + 1));
+    var out = '<div class="prow' + (isMe && showMe ? ' me-hl' : '') + '">' +
+      '<span class="seq">' + (idx + 1) + '</span><div class="pbody">' +
+      '<div class="pname">' + esc(name) + (isMe ? '<span class="tag me">我</span>' : '') + '</div>' +
+      pairHTML(p) +
+      '<details class="tk"><summary>' + p.tasks.length + ' 个任务</summary>' + taskListHTML(p.tasks) + '</details>' +
+      '</div></div>';
+    return out;
+  }
+
+  function midRow(block, label){
+    if (!block || !block.people.length) return '';
+    var p = block.people[0];
+    var tasks = p.tasks || [];
+    if (!tasks.length) return '';
+    var first = tasks[0], last = tasks[tasks.length - 1];
+    return '<div class="prow"><span class="seq mid">' + esc(label) + '</span><div class="pbody">' +
+      '<div class="pname empty">早中班</div>' +
+      '<div class="pair"><i>接</i><b>' + esc(first.gt || '—') + '</b>' +
+        (first.gp ? '<em>' + esc(first.gp) + '</em>' : '') +
+        (first.tr ? '<span class="trnum">' + esc(first.tr) + '</span>' : '') + '</div>' +
+      '<div class="pair"><i class="dr">交</i><b>' + esc(last.it || '—') + '</b>' +
+        (last.ip ? '<em>' + esc(last.ip) + '</em>' : '') + '</div>' +
+      '</div></div>';
   }
 
   function rosterHTML(d, info, type){
     if (info.shift === 'rest') return restHTML(d, info, type);
-    var tk = tableKey(type, info.shift);
-    var rows = (DATA.tables[tk] || {}).rows || [];
-    var groups = [], cur = null;
-    rows.forEach(function(r){
-      if (!cur || cur.st !== r.st){ cur = { st: r.st, rows: [] }; groups.push(cur); }
-      cur.rows.push(r);
-    });
-    var names = groups.reduce(function(a,g){ return a + g.rows.filter(function(r){ return r.rot; }).length; }, 0);
-    var out = '<div class="sum">共 <b>' + groups.length + '</b> 个车站 · <b>' + names + '</b> 人值乘 · <b>' +
-              (type === 'hd' ? '双休日时刻' : '工作日时刻') + '</b></div>';
+    var shiftName = BLOCK[info.shift];
+    var midName = MIDBLOCK[info.shift];
+    var html = '';
+    var total = 0, firstT = '99:99', lastT = '00:00';
 
-    groups.forEach(function(g){
-      var big = g.rows.filter(function(r){ return r.rot; });
-      var mid = g.rows.filter(function(r){ return !r.rot; });
-      var meta = [];
-      if (big.length) meta.push('大四班 ' + big.length + ' 人');
-      if (mid.length) meta.push('早中班');
-      out += '<div class="stcard"><div class="stcard-h"><span class="stname">' + g.st +
-             '</span><span class="stmeta">' + meta.join(' · ') + '</span></div>';
-      big.forEach(function(r){
-        out += '<div class="prow"><span class="seq">' + r.seq + '</span><div class="pbody">' +
-               '<div class="pname">' + nameFor(g.st, r.seq, info.cycle) +
-               (r.w ? '<span class="tag">' + r.w + '</span>' : '') + '</div>' +
-               '<div class="ptime">' + timeLine(r) + '</div>' +
-               (r.p ? '<div class="pplace">接班地点 ' + r.p + '</div>' : '') +
-               '</div></div>';
-      });
-      mid.forEach(function(r){
-        out += '<div class="prow"><span class="seq mid">' + r.seq + '</span><div class="pbody">' +
-               '<div class="pname empty">早中班<span class="tag">' + (r.w || '') + '</span></div>' +
-               '<div class="ptime">' + timeLine(r) + '</div>' +
-               (r.p ? '<div class="pplace">' + r.p + '</div>' : '') +
-               '</div></div>';
-      });
-      out += '</div>';
+    DATA.stations.forEach(function(st){
+      var block = blocksOf(st, shiftName, type);
+      var mid = blocksOf(st, midName, type);
+      if (!block && !mid) return;
+      var n = block ? block.people.length : 0;
+      total += n;
+      var rows = '';
+      for (var i = 0; i < n; i++){
+        rows += personRow(st, block, info.cycle, i, true);
+        var p = personInfo(st, block, info.cycle, i);
+        if (p){
+          if (p.pick.t && p.pick.t < firstT) firstT = p.pick.t;
+          if (p.drop.t && p.drop.t > lastT) lastT = p.drop.t;
+        }
+      }
+      rows += midRow(mid, midName);
+      html += '<div class="stcard"><div class="stcard-h"><span class="stname">' + esc(st) + '</span>' +
+              '<span class="stmeta">' + (n ? '大四班 ' + n + ' 人' : '') + (mid ? ' · 早中班' : '') + '</span></div>' +
+              rows + '</div>';
     });
-    return out;
+
+    var head = '<div class="sum"><b>' + DATA.stations.length + '</b> 个车站 · <b>' + total + '</b> 人 · ' +
+      '<b>' + (type === 'hd' ? '双休日' : '工作日') + '</b>时刻' +
+      (firstT !== '99:99' ? ' · ' + firstT + ' 开始' : '') +
+      (lastT !== '00:00' ? ' / ' + lastT + ' 收车' : '') + '</div>';
+    return head + html;
   }
 
   function restHTML(d, info, type){
-    var n = new Date(d.getTime());
-    var nInfo = null;
+    var n = new Date(d.getTime()), nInfo = null;
     for (var i = 1; i <= 4; i++){
       n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
-      nInfo = shiftOf(n);
+      nInfo = shiftInfo(n);
       if (nInfo.shift !== 'rest') break;
     }
     var nType = typeOf(n);
-    return '<div class="restcard">' +
-      '<div class="ico">☾</div>' +
-      '<h3>今日休息</h3>' +
-      '<p>大四班第 ' + (info.pos + 1) + ' 天（共 4 天）<br>' +
-      '下一班：' + (n.getMonth()+1) + '月' + n.getDate() + '日 周' + WD[n.getDay()] + ' · ' +
-      shiftLabel(nInfo.shift) + '（' + (nType === 'hd' ? '双休日' : '工作日') + '表）</p>' +
-      '<button class="nbtn" data-goto="' + keyOf(n) + '">查看下一班 ›</button>' +
-      '</div>';
+    return '<div class="restcard"><div class="ico">☾</div><h3>今日休息</h3>' +
+      '<p>大四班第 ' + (info.pos + 1) + ' 天（共 4 天）<br>下一班：' +
+      (n.getMonth()+1) + '月' + n.getDate() + '日 周' + WD[n.getDay()] + ' · ' +
+      SHIFT_CN[nInfo.shift] + '（' + (nType === 'hd' ? '双休日' : '工作日') + '表）</p>' +
+      '<button class="nbtn" data-goto="' + keyOf(n) + '">查看下一班 ›</button></div>';
   }
 
   function yardHTML(type){
@@ -403,24 +867,19 @@ details[open] summary::after{transform:rotate(90deg)}
     var out = '';
     secs.forEach(function(sec){
       var name = String(sec.title || '').split('（')[0];
-      out += '<div class="ych">' + name + '</div>';
+      out += '<div class="ych">' + esc(name) + '</div>';
       sec.rows.forEach(function(r){
-        if (!r.tr && !r.c && !r.d && r.note){
-          out += '<div class="yrow note">' + r.note + '</div>';
-          return;
-        }
+        if (!r.tr && !r.c && !r.d && r.note){ out += '<div class="yrow note">' + esc(r.note) + '</div>'; return; }
         var yh = '';
-        if (r.h || r.i) yh = '<span class="yh">回库 ' + (r.h || '—') + (r.i ? ' / ' + r.i : '') + '</span>';
+        if (r.h || r.i) yh = '<span class="yh">回库 ' + esc(r.h || '—') + (r.i ? ' / ' + esc(r.i) : '') + '</span>';
         var cells = '';
         if (r.c) cells += '<span><i>转换轨</i>' + r.c + '</span>';
         if (r.d) cells += '<span><i>出库</i>' + r.d + '</span>';
         if (r.e) cells += '<span><i>出勤</i>' + r.e + '</span>';
         if (r.f) cells += '<span><i>叫班</i>' + r.f + '</span>';
-        out += '<div class="yrow"><div class="ytr">' + (r.tr || '—') + '</div><div class="ymain">' +
-               '<div class="y1">' + (r.st || '') + yh + '</div>' +
-               '<div class="y2">' + cells + '</div>' +
-               (r.note ? '<div class="y3">' + r.note + '</div>' : '') +
-               '</div></div>';
+        out += '<div class="yrow"><div class="ytr">' + esc(r.tr || '—') + '</div><div class="ymain">' +
+               '<div class="y1">' + esc(r.st) + yh + '</div><div class="y2">' + cells + '</div>' +
+               (r.note ? '<div class="y3">' + esc(r.note) + '</div>' : '') + '</div></div>';
       });
     });
     return out || '<div class="sum">暂无车场数据</div>';
@@ -428,39 +887,28 @@ details[open] summary::after{transform:rotate(90deg)}
 
   function renderSheet(){
     var d = parseKey(state.view);
-    var info = shiftOf(d);
+    var info = shiftInfo(d);
     var type = typeOf(d);
-    var dayName = '周' + WD[d.getDay()];
     var isRest = info.shift === 'rest';
     var dateTxt = (d.getFullYear() !== 2026 ? d.getFullYear() + '年' : '') +
                   (d.getMonth()+1) + '月' + d.getDate() + '日';
-
-    var html = '<div class="ph"><div class="grab"></div>' +
-      '<div class="dhead">' +
-        '<button class="nav" data-nav="-1" aria-label="前一天">‹</button>' +
-        '<div class="dtitle"><div class="ddate">' + dateTxt +
-          '<small>' + dayName + '</small></div>' +
-          '<div class="dsub">' + (type === 'hd' ? '双休日表' : '工作日表') +
-          (isRest ? ' · 大四班休息' : ' · 大四班第 ' + (info.pos + 1) + ' 天') + '</div></div>' +
-        '<button class="nav" data-nav="1" aria-label="后一天">›</button>' +
-        '<button class="x" data-close aria-label="关闭">✕</button>' +
-      '</div>' +
-      '<div class="dchips">' +
-        '<span class="chip ' + info.shift + '">' + shiftLabel(info.shift) + '</span>' +
-        '<span class="chip">' + (type === 'hd' ? '双休日' : '工作日') + '</span>' +
-        '<button class="toggle" data-switch>' + (type === 'hd' ? '改为工作日表' : '改为双休日表') + '</button>' +
-      '</div></div>' +
-      '<div class="tabs">' +
-        '<button class="tab' + (state.tab === 'roster' ? ' on' : '') + '" data-tab="roster">出勤表</button>' +
-        '<button class="tab' + (state.tab === 'yard' ? ' on' : '') + '" data-tab="yard">车场表</button>' +
-      '</div>' +
+    var html = '<div class="ph"><div class="grab"></div><div class="dhead">' +
+      '<button class="nav" data-nav="-1" aria-label="前一天">‹</button>' +
+      '<div class="dtitle"><div class="ddate">' + dateTxt + '<small>周' + WD[d.getDay()] + '</small></div>' +
+      '<div class="dsub">' + (type === 'hd' ? '双休日表' : '工作日表') +
+      (isRest ? ' · 大四班休息' : ' · 大四班第 ' + (info.pos + 1) + ' 天') + '</div></div>' +
+      '<button class="nav" data-nav="1" aria-label="后一天">›</button>' +
+      '<button class="x" data-close aria-label="关闭">✕</button></div>' +
+      '<div class="dchips"><span class="chip ' + info.shift + '">' + SHIFT_CN[info.shift] + '</span>' +
+      '<span class="chip">' + (type === 'hd' ? '双休日' : '工作日') + '</span>' +
+      '<button class="toggle" data-switch>' + (type === 'hd' ? '改为工作日表' : '改为双休日表') + '</button></div></div>' +
+      '<div class="tabs"><button class="tab' + (state.tab === 'roster' ? ' on' : '') + '" data-tab="roster">出勤任务</button>' +
+      '<button class="tab' + (state.tab === 'yard' ? ' on' : '') + '" data-tab="yard">车场表</button></div>' +
       '<div class="pb">' + (state.tab === 'yard' ? yardHTML(type) : rosterHTML(d, info, type)) + '</div>';
     $('#panel').innerHTML = html;
   }
 
-  function hashOf(key, tab){
-    return '#' + key + (tab === 'yard' ? '/yard' : '');
-  }
+  function hashOf(key, tab){ return '#' + key + (tab === 'yard' ? '/yard' : ''); }
   function hashTarget(){
     var h = location.hash.replace('#','');
     var m = h.match(/^(\d{4}-\d{2}-\d{2})(?:\/(yard|roster))?$/);
@@ -472,8 +920,7 @@ details[open] summary::after{transform:rotate(90deg)}
     if (d.getFullYear() !== state.y || d.getMonth() !== state.m){
       state.y = d.getFullYear(); state.m = d.getMonth();
     }
-    renderCalendar();
-    renderUpcoming();
+    renderCalendar(); renderUpcoming();
     renderSheet();
     $('#sheet').classList.add('on');
     document.body.classList.add('lock');
@@ -485,33 +932,96 @@ details[open] summary::after{transform:rotate(90deg)}
     try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
   }
 
-  /* ---------------- upcoming ---------------- */
-  function upcomingDates(n, base){
-    var out = [];
-    var d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
-    for (var guard = 0; out.length < n && guard < 60; guard++){
-      var info = shiftOf(d);
-      if (info.shift !== 'rest') out.push({ d: new Date(d), info: info });
-      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-    }
-    return out;
-  }
-  function renderUpcoming(){
-    var inThisMonth = (state.y === now.getFullYear() && state.m === now.getMonth());
-    var base = inThisMonth
-      ? new Date(now.getFullYear(), now.getMonth(), now.getDate())
-      : new Date(state.y, state.m, 1);
-    var html = '';
-    upcomingDates(5, base).forEach(function(it){
-      var d = it.d, type = typeOf(d);
-      html += '<button class="up-row" data-key="' + keyOf(d) + '">' +
-        '<span class="up-d">' + (d.getMonth()+1) + '月' + d.getDate() + '日</span>' +
-        '<span class="up-w">周' + WD[d.getDay()] + '</span>' +
-        '<span class="chip ' + it.info.shift + '">' + shiftLabel(it.info.shift) + '</span>' +
-        '<span class="up-t">' + (type === 'hd' ? '双休日' : '工作日') + '</span>' +
-        '<span class="up-a">›</span></button>';
+  /* ---------------- picker ---------------- */
+  function openPicker(){
+    var html = '<div class="grab" style="width:40px;height:4px;border-radius:99px;background:#e2e9f2;margin:9px auto 6px"></div>' +
+      '<div class="pk-h"><h3>我是谁</h3><p>选好之后，首页会显示你的下一班</p></div><div class="pk-list">';
+    DATA.stations.forEach(function(st){
+      html += '<div class="pk-st">' + esc(st) + '站</div><div class="pk-row">';
+      team(st).forEach(function(n){
+        html += '<button class="pk-b' + (n === me ? ' on' : '') + '" data-me="' + esc(n) + '">' + esc(n) + '</button>';
+      });
+      html += '</div>';
     });
-    $('#upcoming').innerHTML = html;
+    html += '<button class="pk-clear" data-me="">清除设置</button></div>';
+    $('#pickPanel').innerHTML = html;
+    $('#picker').classList.add('on');
+    document.body.classList.add('lock');
+  }
+  function closePicker(){
+    $('#picker').classList.remove('on');
+    if (!$('#sheet').classList.contains('on')) document.body.classList.remove('lock');
+  }
+
+  /* ---------------- data update ---------------- */
+  function fmtTs(ts){
+    if (!ts) return '';
+    var d = new Date(ts);
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' +
+           pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function renderDataPanel(msg){
+    var using = !!(stored && (stored.tasks || stored.teams));
+    var html = '<div class="ph"><div class="grab"></div><div class="dhead">' +
+      '<div class="dtitle"><div class="ddate">数据更新</div>' +
+      '<div class="dsub">导入 Excel，立即重新生成排班</div></div>' +
+      '<button class="x" data-dclose aria-label="关闭">✕</button></div></div><div class="pb">';
+    if (msg) html += '<div class="impmsg ' + msg.type + '">' + esc(msg.text) + '</div>';
+    html += '<div class="dstat">当前：' + (using ? '<b>已导入</b> ' + fmtTs(stored.ts) + ' · ' +
+      (stored.count || 0) + ' 条任务' : '<b>内置</b> 2.1 版任务表') + '</div>';
+    html += '<button class="impbtn" data-imp="tasks">选择任务表 .xlsx<span>2.1 任务表</span></button>';
+    html += '<button class="impbtn" data-imp="names">选择出勤表 .xlsx<span>姓名 / 车场</span></button>';
+    if (using) html += '<button class="impbtn ghost" data-restore>恢复内置数据</button>';
+    html += '<p class="impnote">· 导入后立即生效，数据只存在这台手机里，不上传。<br>' +
+      '· 任务表变了就导任务表；有人换站、换人，再导一次出勤表。<br>' +
+      '· 两个都导会更准，只导一个也可以。</p></div>';
+    $('#dataPanel').innerHTML = html;
+  }
+  function openData(){ renderDataPanel(null); $('#dataSheet').classList.add('on'); document.body.classList.add('lock'); }
+  function closeData(){ $('#dataSheet').classList.remove('on'); if (!$('#sheet').classList.contains('on')) document.body.classList.remove('lock'); }
+
+  function applyImport(kind, buffer){
+    var book;
+    try { book = XL.parse(new Uint8Array(buffer)); }
+    catch(e){ return { type:'err', text:'读取失败：这个文件不是有效的 .xlsx' }; }
+
+    if (kind === 'tasks'){
+      var r = XL.parseTasks(book, BUILTIN.stations);
+      var n = Object.keys(r.tasks).length;
+      if (!n) return { type:'err', text:'没找到车站任务表（应有 金吉路 / 申江路 … 等工作表）' };
+      if (n < BUILTIN.stations.length)
+        return { type:'err', text:'只识别到 ' + n + ' 个车站，缺 ' + (BUILTIN.stations.length - n) + ' 个，请检查工作表名' };
+      stored = stored || {};
+      stored.tasks = r.tasks;
+      stored.count = r.total;
+      stored.ts = Date.now();
+    } else {
+      var teams = XL.parseNames(book);
+      var yard = XL.parseYard(book);
+      if (!teams && !yard) return { type:'err', text:'没找到姓名或车场表（应有 工作日夜班中班 / 工作日车场 等工作表）' };
+      stored = stored || {};
+      if (teams) stored.teams = teams;
+      if (yard) stored.yard = yard;
+      stored.ts = Date.now();
+    }
+    try { localStorage.setItem(STORE_DATA, JSON.stringify(stored)); } catch(e){ return { type:'err', text:'存储失败，手机空间不足' }; }
+    DATA = mergeData();
+    renderCalendar(); renderUpcoming(); renderMeCard();
+    return { type:'ok', text: (kind === 'tasks' ? '任务表' : '出勤表') + '已更新' +
+      (kind === 'tasks' ? '：' + (stored.count || 0) + ' 条任务' : '') + '，排班已重新生成。' };
+  }
+
+  function handleFile(input, kind){
+    var f = input.files && input.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var msg = applyImport(kind, reader.result);
+      renderDataPanel(msg);
+      input.value = '';
+    };
+    reader.onerror = function(){ renderDataPanel({ type:'err', text:'读取文件失败' }); };
+    reader.readAsArrayBuffer(f);
   }
 
   /* ---------------- events ---------------- */
@@ -519,7 +1029,7 @@ details[open] summary::after{transform:rotate(90deg)}
   $('#nextMonth').addEventListener('click', function(){ changeMonth(1); });
   $('#todayBtn').addEventListener('click', function(){
     state.y = now.getFullYear(); state.m = now.getMonth(); state.sel = todayKey;
-    renderCalendar(); renderUpcoming();
+    renderCalendar(); renderUpcoming(); renderMeCard();
   });
   $('#grid').addEventListener('click', function(e){
     var el = e.target.closest('.cell[data-key]');
@@ -529,24 +1039,41 @@ details[open] summary::after{transform:rotate(90deg)}
     var el = e.target.closest('[data-key]');
     if (el) openSheet(el.dataset.key);
   });
+  $('#meBtn').addEventListener('click', openPicker);
+  $('#dataBtn').addEventListener('click', openData);
+  $('#dataSheet').addEventListener('click', function(e){
+    if (e.target === $('#dataSheet')) return closeData();
+    if (e.target.closest('[data-dclose]')) return closeData();
+    var imp = e.target.closest('[data-imp]');
+    if (imp){ (imp.dataset.imp === 'tasks' ? $('#fileTasks') : $('#fileNames')).click(); return; }
+    if (e.target.closest('[data-restore]')){
+      try { localStorage.removeItem(STORE_DATA); } catch(err){}
+      stored = null; DATA = BUILTIN;
+      renderCalendar(); renderUpcoming(); renderMeCard();
+      renderDataPanel({ type:'ok', text:'已恢复内置数据' });
+      return;
+    }
+  });
+  $('#fileTasks').addEventListener('change', function(e){ handleFile(e.target, 'tasks'); });
+  $('#fileNames').addEventListener('change', function(e){ handleFile(e.target, 'names'); });
+  $('#picker').addEventListener('click', function(e){
+    if (e.target === $('#picker')) return closePicker();
+    var b = e.target.closest('[data-me]');
+    if (b){ setMe(b.dataset.me); closePicker(); renderMeCard(); if (state.view) renderSheet(); }
+  });
 
   $('#panel').addEventListener('click', function(e){
     var t = e.target;
     if (t.closest('[data-close]')) return closeSheet();
-    var sw = t.closest('[data-switch]');
-    if (sw){
+    if (t.closest('[data-switch]')){
       var d = parseKey(state.view), k = keyOf(d);
       overrides[k] = typeOf(d) === 'hd' ? 'wd' : 'hd';
-      persist(); renderSheet(); renderCalendar();
+      persistOvr(); renderSheet(); renderCalendar();
       return;
     }
     var tb = t.closest('[data-tab]');
-    if (tb){
-      state.tab = tb.dataset.tab;
-      renderSheet();
-      try { history.replaceState(null, '', hashOf(state.view, state.tab)); } catch(e){}
-      return;
-    }
+    if (tb){ state.tab = tb.dataset.tab; renderSheet();
+      try { history.replaceState(null, '', hashOf(state.view, state.tab)); } catch(err){} return; }
     var nav = t.closest('[data-nav]');
     if (nav){
       var cur = parseKey(state.view);
@@ -557,19 +1084,13 @@ details[open] summary::after{transform:rotate(90deg)}
     var go = t.closest('[data-goto]');
     if (go) return openSheet(go.dataset.goto);
   });
-  $('#sheet').addEventListener('click', function(e){
-    if (e.target === $('#sheet')) closeSheet();
-  });
+  $('#sheet').addEventListener('click', function(e){ if (e.target === $('#sheet')) closeSheet(); });
 
-  var sx = null;
-  var cal = $('#cal');
-  cal.addEventListener('touchstart', function(e){
-    if (e.touches.length === 1) sx = e.touches[0].clientX;
-  }, {passive:true});
+  var sx = null, cal = $('#cal');
+  cal.addEventListener('touchstart', function(e){ if (e.touches.length === 1) sx = e.touches[0].clientX; }, {passive:true});
   cal.addEventListener('touchend', function(e){
     if (sx === null) return;
-    var dx = e.changedTouches[0].clientX - sx;
-    sx = null;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
     if (Math.abs(dx) > 55) changeMonth(dx > 0 ? -1 : 1);
   }, {passive:true});
 
@@ -579,11 +1100,16 @@ details[open] summary::after{transform:rotate(90deg)}
   });
 
   /* ---------------- boot ---------------- */
-  renderCalendar();
-  renderUpcoming();
+  renderCalendar(); renderUpcoming(); renderMeCard();
   var t0 = hashTarget();
   if (t0) openSheet(t0.key, t0.tab);
 })();
 </script>
+
 </body>
 </html>
+
+
+
+
+
